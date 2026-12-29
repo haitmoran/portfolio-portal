@@ -64,11 +64,12 @@ td{padding:10px 6px}tbody tr:nth-child(even){background:#f8fafc}
 <header><div class="hwrap"><div><h1>Portfolio Analytics</h1>
 <div class="benchrow"><label for="benchmark">Benchmark</label>
 <select id="benchmark" onchange="benchmarkChanged()"><option value="VT" selected>VT</option><optgroup label="Zeke Stories gallery"><option value="global_size_value">Global with Size &amp; Value Tilt</option><option value="holy_trinity">The Holy Trinity</option><option value="stocks_100">100% Stocks</option><option value="tango">Tango</option><option value="second_grader">Second-Grader Portfolio</option><option value="bogleheads_3fund">Bogleheads 3-Fund</option><option value="buffett_legacy">Warren Buffett&#x27;s Legacy</option><option value="unconventional_success">Unconventional Success</option><option value="margarita">Margarita Portfolio</option><option value="fifty_fifty">50-50 Portfolio</option><option value="no_brainer">No Brainer</option><option value="zeke">Zeke Portfolio</option><option value="all_seasons">All Seasons</option><option value="permanent">Permanent Portfolio</option></optgroup></select>
-<label for="currency" style="margin-left:14px">Currency</label>
+<span style="display:inline-flex;flex-direction:column;gap:6px;margin-left:14px;vertical-align:top"><span><label for="currency">Currency</label>
 <span class="toggle" id="currency-btns"><button type="button" data-cur="ILS" onclick="setCurrency('ILS')">₪ ILS</button><button type="button" data-cur="USD" class="on" onclick="setCurrency('USD')">$ USD</button><button type="button" data-cur="EUR" onclick="setCurrency('EUR')">€ EUR</button><button type="button" data-cur="GBP" onclick="setCurrency('GBP')">£ GBP</button></span><select id="currency" style="display:none"><option value="ILS">ILS</option><option value="USD" selected>USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
-<span id="rate-wrap" style="display:inline-flex;align-items:center;gap:6px">
+</span><span id="rate-wrap" style="display:inline-flex;align-items:center;gap:6px">
 <label for="rate">Exchange rate</label>
 <span id="rate-label">1 $ = ₪</span>
+</span>
 <input id="rate" type="number" value="3.3028" step="0.0001" min="0" style="width:90px;padding:6px 8px;border-radius:999px;border:1px solid rgba(147,197,253,.5);background:rgba(255,255,255,.08);color:#fff;font-weight:700" oninput="rateChanged()">
 </span>
 <button type="button" onclick="toggleRef()" title="Browse and filter all funds in the Zeke Stories gallery portfolios" style="margin-left:14px;border:0;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border-radius:999px;padding:8px 20px;cursor:pointer;font:inherit;font-weight:800;box-shadow:0 6px 18px rgba(249,115,22,.45)">🔍 Browse gallery funds</button>
