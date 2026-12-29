@@ -1,0 +1,863 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- portal v2026-12-27-types -->
+<title>Portfolio Analytics — V5</title><style>
+*{box-sizing:border-box}body{margin:0;color:#0f172a;font-family:Inter,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(180deg,#eef2f9 0,#f8fafc 320px)}
+header{background:linear-gradient(120deg,#0b1226,#12275e 55%,#1d4ed8);color:#fff}
+.hwrap{max-width:1600px;margin:auto;padding:26px 24px 22px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+h1{margin:0 0 8px;font-size:30px;letter-spacing:-.02em}
+.benchrow{display:flex;align-items:center;gap:10px;color:#c7d7f5;font-size:14px}
+.benchrow select{padding:6px 10px;border-radius:999px;border:1px solid rgba(147,197,253,.5);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px}
+.benchrow option{color:#0f172a}
+.chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(147,197,253,.35);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:12px;color:#dbeafe}
+.chip b{color:#fff}.sample{color:#fde68a}
+.kpis{display:flex;gap:28px}.kpi-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#93c5fd}
+.kpi-v{font-size:26px;font-weight:800;letter-spacing:-.02em}
+main{max-width:1600px;margin:auto;padding:24px;display:grid;gap:18px}
+.card{background:#fff;border:1px solid #e6eaf2;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}.subtitle{margin:3px 0 0;font-size:12px;color:#64748b}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+.acctval{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+.sub{font-size:13px;color:#475569}.faint{font-size:12px;color:#94a3b8;margin-top:6px}.blue{color:#1d4ed8}.strong{font-weight:700}
+.minitrack{height:6px;border-radius:999px;background:#eef2f7;margin-top:12px;overflow:hidden}
+.minifill{height:100%;border-radius:999px;background:linear-gradient(90deg,#1d4ed8,#38bdf8)}
+.addrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.addrow select{padding:10px 14px;border-radius:12px;border:1px solid #dbe3ef;background:#f8fafc;font-weight:700;font-size:14px;min-width:280px;font:inherit}
+.dropzone{margin-top:14px;border:2px dashed #c7d7f5;border-radius:14px;padding:18px;text-align:center;color:#64748b;font-size:14px;background:#f8fafc;transition:all .15s}
+.dropzone.dragging{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.addbtn{padding:10px 18px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(90deg,#1d4ed8,#2563eb);color:#fff;font-weight:700;font-size:14px;font:inherit}
+.row{margin-bottom:10px;font-size:13px}.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.track{background:#eef2f7;border-radius:999px;height:10px;overflow:hidden;margin-top:3px}.h12{height:12px}.h7{height:7px}
+.fill{height:100%;border-radius:999px}.grad{background:linear-gradient(90deg,#1d4ed8,#38bdf8)}.light{background:#c7d7f5}.greybg{background:#94a3b8}.bluebg{background:#2563eb}
+.legend{display:flex;gap:16px;font-size:12px;color:#64748b;margin-bottom:12px}.legend .right{margin-left:auto}
+.sq{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}.pos{color:#166534;background:#dcfce7}.neg{color:#991b1b;background:#fee2e2}
+.pos-t{color:#166534}.neg-t{color:#991b1b}
+.drow{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:8px}
+.dname{width:140px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtrack{flex:1;position:relative;height:16px;background:#f1f5f9;border-radius:6px}
+.dmid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#cbd5e1}
+.dfill{position:absolute;top:3px;height:10px;border-radius:999px}
+.dfill.g{background:linear-gradient(90deg,#16a34a,#4ade80)}.dfill.r{background:linear-gradient(90deg,#f87171,#dc2626)}
+.dval{width:64px;text-align:right;font-weight:700}small{color:#94a3b8}
+table{width:100%;font-size:13px;border-collapse:collapse;margin-top:14px}
+th{text-align:left;color:#64748b;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid #e6eaf2;padding:8px 6px}
+td{padding:10px 6px}tbody tr:nth-child(even){background:#f8fafc}
+.badge{background:#e0e7ff;color:#3730a3;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap;margin-right:4px}
+.search{padding:7px 10px;border:1px solid #dbe3ef;border-radius:999px;font-size:13px;width:220px}
+.note{font-size:12px;color:#94a3b8;margin:14px 0 0}#msg{font-size:13px;color:#166534}
+.fin{color:#1d4ed8;text-decoration:none}.fin:hover{text-decoration:underline}
+@media(max-width:640px){.kpis{gap:18px}.dname{width:96px}}
+.cond{display:none!important}.cond.on{display:block!important}#charts-grid.on{display:grid!important}
+.section-title{font-size:24px;font-weight:800;margin:28px 0 14px;color:#0f172a}
+.toggle{display:inline-flex;background:#e8eef7;border-radius:999px;padding:3px;gap:2px;box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}.toggle button{border:0;background:transparent;border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:#64748b;transition:all .15s ease}.toggle button:hover{color:#1e3a8a}.toggle button.on{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.35)}.tip{position:relative;cursor:help}.tip:hover::after{content:attr(data-tip);position:absolute;left:12px;top:calc(100% - 4px);z-index:20;background:#0f172a;color:#e2e8f0;font-size:13px;font-weight:400;line-height:1.45;padding:9px 12px;border-radius:10px;width:300px;white-space:normal;box-shadow:0 10px 28px rgba(15,23,42,.35);pointer-events:none}.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50}.modal-bg.on{display:flex}.modal{background:#fff;border-radius:16px;padding:22px 24px;max-width:420px;width:calc(100% - 40px);box-shadow:0 24px 60px rgba(15,23,42,.35)}.modal h3{margin:0 0 8px;font-size:17px}.modal p{margin:0;color:#475569;line-height:1.55}.modal button{margin-top:16px;border:0;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;border-radius:999px;padding:7px 18px;cursor:pointer;font:inherit;font-weight:600}.pop{position:fixed;z-index:60;background:#fff;color:#334155;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;max-width:360px;box-shadow:0 18px 44px rgba(15,23,42,.22);display:none}.pop.on{display:block}.pop b{display:block;color:#0f172a;margin-bottom:5px;font-size:15px}.pop span{font-size:14px;line-height:1.55}.reffilters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;margin:14px 0;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.reffilters label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+.reffilters select{appearance:none;border:1px solid #cbd5e1;background:#f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;border-radius:999px;padding:8px 32px 8px 14px;font:inherit;font-size:14px;font-weight:600;color:#0f172a;cursor:pointer}
+.reffilters select:hover{border-color:#93c5fd;background-color:#eff6ff}
+.reffilters select:focus{outline:2px solid #2563eb;outline-offset:1px}
+.reffilters .clearbtn{border:0;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;border-radius:999px;padding:9px 18px;cursor:pointer;font:inherit;font-weight:700;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.reffilters .clearbtn:hover{filter:brightness(1.08)}
+#f-count{color:#64748b;font-size:13px;font-weight:600;padding-bottom:9px;margin-left:auto}</style></head><body>
+<header><div class="hwrap"><div><h1>Portfolio Analytics</h1>
+<div class="benchrow"><label for="benchmark">Benchmark</label>
+<select id="benchmark" onchange="benchmarkChanged()"><option value="VT" selected>VT</option><optgroup label="Zeke Stories gallery"><option value="global_size_value">Global with Size &amp; Value Tilt</option><option value="holy_trinity">The Holy Trinity</option><option value="stocks_100">100% Stocks</option><option value="tango">Tango</option><option value="second_grader">Second-Grader Portfolio</option><option value="bogleheads_3fund">Bogleheads 3-Fund</option><option value="buffett_legacy">Warren Buffett&#x27;s Legacy</option><option value="unconventional_success">Unconventional Success</option><option value="margarita">Margarita Portfolio</option><option value="fifty_fifty">50-50 Portfolio</option><option value="no_brainer">No Brainer</option><option value="zeke">Zeke Portfolio</option><option value="all_seasons">All Seasons</option><option value="permanent">Permanent Portfolio</option></optgroup></select>
+<label for="currency" style="margin-left:14px">Currency</label>
+<span class="toggle" id="currency-btns"><button type="button" data-cur="ILS" onclick="setCurrency('ILS')">₪ ILS</button><button type="button" data-cur="USD" class="on" onclick="setCurrency('USD')">$ USD</button><button type="button" data-cur="EUR" onclick="setCurrency('EUR')">€ EUR</button><button type="button" data-cur="GBP" onclick="setCurrency('GBP')">£ GBP</button></span><select id="currency" style="display:none"><option value="ILS">ILS</option><option value="USD" selected>USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
+<span id="rate-wrap" style="display:inline-flex;align-items:center;gap:6px">
+<label for="rate">Exchange rate</label>
+<span id="rate-label">1 $ = ₪</span>
+<input id="rate" type="number" value="3.3028" step="0.0001" min="0" style="width:90px;padding:6px 8px;border-radius:999px;border:1px solid rgba(147,197,253,.5);background:rgba(255,255,255,.08);color:#fff;font-weight:700" oninput="rateChanged()">
+</span>
+<button type="button" onclick="toggleRef()" style="margin-left:14px;border:1px solid rgba(147,197,253,.6);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit;font-weight:700">Gallery funds</button>
+</div><div id="bench-info" style="margin-top:12px;max-width:640px"><div style="font-weight:800;font-size:17px">VT — Vanguard Total World Stock ETF</div><div style="color:#93c5fd;font-size:12px;margin:2px 0 8px">by Vanguard · Vanguard fact sheet, Sep-Nov 2026</div><div><span class="chip"><b>100%</b> Vanguard Total World Stock ETF (VT)</span></div></div></div>
+<div class="kpis">
+<div><div class="kpi-k">Gross value</div><div class="kpi-v" id="kpi-gross">$0</div></div>
+<div><div class="kpi-k">Est. net</div><div class="kpi-v" id="kpi-net">$0</div></div>
+<div><div class="kpi-k">Est. tax</div><div class="kpi-v" id="kpi-tax">$0</div></div>
+</div></div></header>
+<main>
+<section class="card"><div class="head"><h3>Add a statement</h3>
+<span class="subtitle">Parsed in your browser. Never stored or sent anywhere.</span></div>
+<div class="addrow">
+<select id="broker" aria-label="Broker" onchange="brokerChanged()">
+<option value="ibkr">Interactive Brokers</option>
+<option value="psagot">Psagot</option>
+<option value="ibi">IBI Keren Hishtalmut</option>
+<option value="esop">ESOP</option>
+</select>
+<input id="statement-file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden onchange="picked(this)">
+<button class="addbtn" onclick="document.getElementById('statement-file').click()">＋ Add statement</button>
+<label id="spot-wrap" class="subtitle" style="display:none">META share price today ($)
+<input id="spot" type="number" value="729.11" style="width:90px;padding:8px 10px;border:1px solid #dbe3ef;border-radius:10px"></label>
+<span id="msg"></span></div>
+<p class="subtitle" id="broker-help" style="margin-top:12px;line-height:1.5">How to get it: IBKR Client Portal → Performance &amp; Reports (top menu) → Flex Queries tab → in the Activity Flex Query panel click + (top right) → name it (e.g. Portfolio Portal) → Sections: Open Positions (Summary) + Cash Report (Currency, Ending Cash) + Open Dividend Accruals (Symbol, Ex Date, Pay Date, Gross Amount, Net Amount, Currency) → tick exactly these fields: Currency, Sub Category, Symbol, Description, ISIN, Listing Exchange, Issuer Country Code, Quantity, Mark Price, Position Value, Cost Basis Price, Cost Basis Money → Save → Delivery Configuration: Format CSV (change from XML), Period Last Business Day, Models leave Optional; General Configuration leave defaults (all No) → Continue → Create → back in the list click the Run arrow → choose the latest period → Run → save the CSV and drag it here. Next time just Run the same query. (Path verified 2026-12-27.)</p><div class="dropzone" id="dropzone">Drag &amp; drop statement files here — broker is detected automatically. You can drop several at once.</div>
+</section>
+
+<section class="cards" id="accounts"></section>
+
+<section class="cond card" id="grossnet-card"><div class="head"><div><h3>Gross vs estimated net by account</h3>
+<p class="subtitle">After estimated tax</p></div></div>
+<div id="grossnet" style="margin-top:16px"><p class="sub">No accounts yet — add a statement above.</p></div><small>Light = gross · Blue = net</small></section>
+
+<section class="cond card" id="types-card"><div class="head"><div><h3 id="t-types">Investment type distribution vs VT</h3>
+<p class="subtitle">% of whole portfolio</p></div></div>
+<div id="types" style="margin-top:16px"><p class="sub">Add a statement to see this chart.</p></div></section>
+
+<h2 class="cond section-title" id="stocks-title">Stocks and ETFs</h2>
+<section class="cond card" id="etf-section"><div class="head"><div><h3>ETFs &amp; funds</h3><div class="sub" id="etf-yield"></div></div>
+<input class="search" placeholder="Search ticker, name, source…" oninput="renderHoldings(this.value)"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Holding</th><th>Links</th><th>Source</th><th>Gross</th><th>Est. net</th><th>Exp. yield/yr</th><th>Analyst sentiment</th></tr></thead>
+<tbody id="etf-holdings"><tr><td colspan="6" class="sub">No holdings yet — add a statement above.</td></tr></tbody></table></div>
+</section>
+<section class="cond card" id="stock-section" style="display:none"><div class="head"><div><h3>Individual stocks</h3><div class="sub" id="stock-yield"></div></div>
+</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Holding</th><th>Links</th><th>Source</th><th>Gross</th><th>Est. net</th><th>Exp. yield/yr</th><th>Analyst sentiment</th></tr></thead>
+<tbody id="stock-holdings"><tr><td colspan="6" class="sub">No holdings yet — add a statement above.</td></tr></tbody></table></div>
+</section>
+
+<div class="cond grid2" id="charts-grid">
+<section class="card"><div class="head"><div><h3 id="t-delta">Country overweight / underweight vs VT</h3><p class="subtitle bench-src">Vanguard fact sheet, Sep-Nov 2026</p></div><div class="toggle"><button id="view-delta" class="on" onclick="countryViewChanged('delta')">Overweight</button><button id="view-weights" onclick="countryViewChanged('weights')">Weights</button></div></div>
+<div id="country-delta" style="margin-top:16px"><p class="sub">Add a statement to see this chart.</p></div></section>
+<section class="card"><div class="head"><div><h3 id="t-sector">Sector distribution vs VT</h3><p class="subtitle bench-src">Vanguard fact sheet, Sep-Nov 2026</p></div></div>
+<div id="sector" style="margin-top:16px"><p class="sub">Add a statement to see this chart.</p></div></section>
+<section class="card" style="grid-column:1/-1"><div class="head"><div><h3 id="t-cap">Market-cap distribution vs VT</h3><p class="subtitle bench-src">Vanguard fact sheet, Sep-Nov 2026</p></div></div>
+<div id="cap" style="margin-top:16px"><p class="sub">Add a statement to see this chart.</p></div></section>
+<section class="cond card" id="stockdist-card" style="grid-column:1/-1"><div class="head"><div><h3>Stock distribution (look-through)</h3><p class="subtitle">Direct stocks at full weight + top 10 holdings of each ETF; everything else is Others. ETF top-10 weights as of Dec 2026, approximate.</p></div></div><div id="stockdist" style="margin-top:16px"></div></section>
+</div>
+<h2 class="cond section-title" id="comm-title">Commodities</h2>
+<section class="cond card" id="comm-section"><div class="head"><div><h3>Commodities</h3></div>
+<div class="sub" id="comm-total"></div></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Holding</th><th>Links</th><th>Source</th><th>Gross</th><th>Est. net</th><th>Exp. yield/yr</th><th>Analyst sentiment</th></tr></thead>
+<tbody id="comm-holdings"><tr><td colspan="6" class="sub">No commodity holdings yet — add a statement above.</td></tr></tbody></table></div></section>
+
+<h2 class="cond section-title" id="div-title">Dividends</h2>
+<section class="cond card" id="div-section" style="display:none"><div class="head"><div><h3>Dividends receivable</h3></div>
+<div class="sub" id="div-total"></div></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Holding</th><th>Links</th><th>Source</th><th>Gross</th><th>Est. net</th><th>Exp. yield/yr</th><th>Analyst sentiment</th></tr></thead>
+<tbody id="div-holdings"></tbody></table></div></section>
+<h2 class="cond section-title" id="cash-title">Cash</h2>
+<section class="cond card" id="cash-section" style="display:none"><div class="head"><div><h3>Cash</h3></div>
+<div class="sub" id="cash-total"></div></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Holding</th><th>Links</th><th>Source</th><th>Gross</th><th>Est. net</th><th>Exp. yield/yr</th><th>Analyst sentiment</th></tr></thead>
+<tbody id="cash-holdings"></tbody></table></div>
+<p class="note">Estimates only — not tax advice. Revision V5. 
+Everything is computed locally in this tab.</p></section>
+<div id="refpop" onclick="if(event.target===this)toggleRef(false)" style="position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:70;display:none"><div id="refsheet" style="background:#f8fafc;max-width:1500px;margin:0 auto;max-height:92vh;overflow:auto;border-radius:0 0 20px 20px;padding:18px 22px;box-shadow:0 24px 60px rgba(15,23,42,.4)"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">Gallery funds reference</h2><button type="button" onclick="toggleRef(false)" style="border:0;background:#e2e8f0;border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:18px;font-weight:800">×</button></div>
+<div class="reffilters">
+<label>Benchmark<br><select id="benchmark2" onchange="benchmark2Changed()"><option value="VT" selected>VT</option><optgroup label="Zeke Stories gallery"><option value="global_size_value">Global with Size &amp; Value Tilt</option><option value="holy_trinity">The Holy Trinity</option><option value="stocks_100">100% Stocks</option><option value="tango">Tango</option><option value="second_grader">Second-Grader Portfolio</option><option value="bogleheads_3fund">Bogleheads 3-Fund</option><option value="buffett_legacy">Warren Buffett&#x27;s Legacy</option><option value="unconventional_success">Unconventional Success</option><option value="margarita">Margarita Portfolio</option><option value="fifty_fifty">50-50 Portfolio</option><option value="no_brainer">No Brainer</option><option value="zeke">Zeke Portfolio</option><option value="all_seasons">All Seasons</option><option value="permanent">Permanent Portfolio</option></optgroup></select></label>
+<label>Type<span style="display:flex;flex-wrap:wrap;gap:6px"><label style="flex-direction:row;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-size:13px;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;cursor:pointer"><input type="checkbox" class="f-typebox" value="Stock ETF" checked onchange="filterRef()"> Stock ETF</label><label style="flex-direction:row;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-size:13px;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;cursor:pointer"><input type="checkbox" class="f-typebox" value="Bond fund" checked onchange="filterRef()"> Bond fund</label><label style="flex-direction:row;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-size:13px;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;cursor:pointer"><input type="checkbox" class="f-typebox" value="Gold" checked onchange="filterRef()"> Gold</label><label style="flex-direction:row;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-size:13px;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;cursor:pointer"><input type="checkbox" class="f-typebox" value="REIT fund" checked onchange="filterRef()"> REIT fund</label><label style="flex-direction:row;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-size:13px;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;cursor:pointer"><input type="checkbox" class="f-typebox" value="Agriculture" checked onchange="filterRef()"> Agriculture</label><label style="flex-direction:row;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-size:13px;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;cursor:pointer"><input type="checkbox" class="f-typebox" value="Cash / T-bills" checked onchange="filterRef()"> Cash / T-bills</label></span></label>
+<label>Cap<br><select id="f-cap" onchange="filterRef()"><option value="">All</option><option>L</option><option>M</option><option>S</option><option>L / M</option></select></label>
+<label>Region<br><select id="f-region" onchange="filterRef()"><option value="">All</option><option>US</option><option>Europe</option><option>World</option><option>Developed</option><option>Emerging</option></select></label>
+<label>Focus<br><select id="f-focus" onchange="filterRef()"><option value="">All</option><option>All sectors</option><option>Value</option></select></label>
+<button type="button" class="clearbtn" onclick="clearRefFilters()">Clear</button>
+<span id="f-count"></span></div>
+<section class="card" id="reftable-section"><div class="head"><div><h3>All securities in the Zeke Stories gallery portfolios</h3></div></div>
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>Cap</th><th>Region</th><th>Focus</th><th>Ticker</th><th>TASE number</th><th>Exchange</th><th>Acc / Dist</th><th>Management fee</th></tr></thead>
+<tbody><tr class="refgroup"><td colspan="9" style="background:#eef2f7;font-weight:700;border-top:3px solid #94a3b8;padding-top:10px">Stock ETF</td></tr><tr data-ref="FWRA" data-type="Stock ETF" data-cap="L / M" data-region="World" data-focus="All sectors"><td>Invesco FTSE All-World UCITS ETF Acc</td><td>L / M</td><td>World</td><td>All sectors</td><td>FWRA</td><td>1209220</td><td>Israel + UK</td><td>Accumulating</td><td>0.15%</td></tr><tr data-ref="SPXS" data-type="Stock ETF" data-cap="L" data-region="US" data-focus="All sectors"><td>Invesco S&P 500 UCITS ETF Acc</td><td>L</td><td>US</td><td>All sectors</td><td>SPXS</td><td>1183441</td><td>Israel + UK</td><td>Accumulating</td><td>0.05%</td></tr><tr data-ref="MXWO" data-type="Stock ETF" data-cap="L / M" data-region="Developed" data-focus="All sectors"><td>Invesco MSCI World UCITS ETF Acc</td><td>L / M</td><td>Developed</td><td>All sectors</td><td>MXWO</td><td>1185164</td><td>Israel + UK</td><td>Accumulating</td><td>0.05%</td></tr><tr data-ref="MXFS" data-type="Stock ETF" data-cap="L / M" data-region="Emerging" data-focus="All sectors"><td>Invesco MSCI Emerging Markets UCITS ETF Acc</td><td>L / M</td><td>Emerging</td><td>All sectors</td><td>MXFS</td><td>1183490</td><td>Israel + UK</td><td>Accumulating</td><td>0.09%</td></tr><tr data-ref="SMEA" data-type="Stock ETF" data-cap="L / M" data-region="Europe" data-focus="All sectors"><td>iShares Core MSCI Europe UCITS ETF EUR (Acc)</td><td>L / M</td><td>Europe</td><td>All sectors</td><td>SMEA</td><td>1159094</td><td>Israel + UK</td><td>Accumulating</td><td>0.12%</td></tr><tr data-ref="USSC" data-type="Stock ETF" data-cap="S" data-region="US" data-focus="Value"><td>SPDR MSCI USA Small Cap Value Weighted UCITS ETF</td><td>S</td><td>US</td><td>Value</td><td>USSC</td><td>—</td><td>UK</td><td>Accumulating</td><td>0.30%</td></tr><tr data-ref="ZPRX" data-type="Stock ETF" data-cap="S" data-region="Europe" data-focus="Value"><td>SPDR MSCI Europe Small Cap Value Weighted UCITS ETF</td><td>S</td><td>Europe</td><td>Value</td><td>ZPRX</td><td>—</td><td>Germany</td><td>Accumulating</td><td>0.30%</td></tr><tr data-ref="IVOV" data-type="Stock ETF" data-cap="M" data-region="US" data-focus="Value"><td>Vanguard S&P Mid-Cap 400 Value ETF</td><td>M</td><td>US</td><td>Value</td><td>IVOV</td><td>—</td><td>USA</td><td>Distributing</td><td>0.08%</td></tr><tr data-ref="KESEM600" data-type="Stock ETF" data-cap="S" data-region="US" data-focus="All sectors"><td>Kesem S&P SmallCap 600 ETF</td><td>S</td><td>US</td><td>All sectors</td><td>—</td><td>1147024</td><td>Israel</td><td>Accumulating</td><td>0.83%</td></tr><tr class="refgroup"><td colspan="9" style="background:#eef2f7;font-weight:700;border-top:3px solid #94a3b8;padding-top:10px">Bond fund</td></tr><tr data-ref="HAREL" data-type="Bond fund" data-cap="—" data-region="—" data-focus="—"><td>Harel Index Fund Tel-Gov General</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5131792</td><td>Israel</td><td>Accumulating</td><td>0.12%</td></tr><tr data-ref="KESEM02" data-type="Bond fund" data-cap="—" data-region="—" data-focus="—"><td>Kesem ETF Tel-Gov Shekel 0-2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>1146166</td><td>Israel</td><td>Accumulating</td><td>0.02%</td></tr><tr data-ref="IBI5" data-type="Bond fund" data-cap="—" data-region="—" data-focus="—"><td>IBI Index Fund Tel-Gov Shekel 5+</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5111489</td><td>Israel</td><td>Accumulating</td><td>0.03%</td></tr><tr data-ref="KESEMCPI" data-type="Bond fund" data-cap="—" data-region="—" data-focus="—"><td>Kesem KTF Tel-Gov CPI-Linked</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5113386</td><td>Israel</td><td>Accumulating</td><td>0.28%</td></tr><tr class="refgroup"><td colspan="9" style="background:#eef2f7;font-weight:700;border-top:3px solid #94a3b8;padding-top:10px">Gold</td></tr><tr data-ref="GLD" data-type="Gold" data-cap="—" data-region="—" data-focus="—"><td>SPDR Gold Shares</td><td>—</td><td>—</td><td>—</td><td>GLD</td><td>—</td><td>USA</td><td>Neither (no income)</td><td>0.40%</td></tr><tr class="refgroup"><td colspan="9" style="background:#eef2f7;font-weight:700;border-top:3px solid #94a3b8;padding-top:10px">REIT fund</td></tr><tr data-ref="REIT" data-type="REIT fund" data-cap="—" data-region="—" data-focus="—"><td>IBI Index Fund SOL US REIT</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5122692</td><td>Israel</td><td>Accumulating</td><td>0.83%</td></tr><tr class="refgroup"><td colspan="9" style="background:#eef2f7;font-weight:700;border-top:3px solid #94a3b8;padding-top:10px">Agriculture</td></tr><tr data-ref="AGRI" data-type="Agriculture" data-cap="—" data-region="—" data-focus="—"><td>Kesem BB Agriculture KTF</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5133699</td><td>Israel</td><td>Accumulating</td><td>0.83%</td></tr><tr class="refgroup"><td colspan="9" style="background:#eef2f7;font-weight:700;border-top:3px solid #94a3b8;padding-top:10px">Cash / T-bills</td></tr><tr data-ref="MAKAM" data-type="Cash / T-bills" data-cap="—" data-region="—" data-focus="—"><td>IBI Index Fund Tel-Gov Makam (T-Bills)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5111265</td><td>Israel</td><td>Accumulating</td><td>0.11%</td></tr></tbody></table></div>
+<p class="note">Fees verified 29 Dec 2026. Israeli fund fees include trustee fees; variable management fees may apply on top. IVOV total expense ratio is 0.10%.</p></section></div></div>
+
+</main>
+<script>
+const FX={ILS:1,USD:3.3028,EUR:3.532,GBP:4.219};
+const SYMBOLS={ILS:"₪",USD:"$",EUR:"€",GBP:"£"};
+let displayCurrency="USD";
+let rateManual=false;
+const BENCHMARKS={"VT": {"name": "VT \u2014 Vanguard Total World Stock ETF", "horizon": null, "creator": "Vanguard", "contents": [{"weight": 100, "label": "Vanguard Total World Stock ETF (VT)"}], "source": "Vanguard fact sheet, Sep-Nov 2026", "as_of": "2026-09-30 (country/sector), 2026-11-30 (cap)", "country": {"United States": 62.4, "Japan": 6.0, "Taiwan": 3.5, "United Kingdom": 3.1, "Canada": 3.0, "China": 2.6, "Korea": 2.5, "Switzerland": 1.8, "France": 1.8, "Germany": 1.7, "Israel": 0.3, "Other": 11.3}, "sector": {"Technology": 34.1, "Financials": 14.7, "Industrials": 12.8, "Consumer Discretionary": 10.6, "Health Care": 8.2, "Energy": 4.2, "Consumer Staples": 3.8, "Basic Materials": 3.7, "Telecommunications": 3.3, "Utilities": 2.5, "Real Estate": 2.1}, "cap": {"Large": 71.6, "Mid": 20.4, "Small": 8.0}}, "global_size_value": {"name": "Global with Size & Value Tilt", "horizon": "Long term", "creator": "Ronen Margolis", "contents": [{"weight": 70, "label": "Invesco FTSE All-World UCITS ETF"}, {"weight": 15, "label": "SPDR MSCI USA Small Cap Value (USSC)"}, {"weight": 10, "label": "Vanguard S&P Mid-Cap 400 Value (IVOV)"}, {"weight": 5, "label": "SPDR MSCI Europe Small Cap Value (ZPRX)"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 68.68, "Japan": 4.2, "Taiwan": 2.45, "United Kingdom": 3.57, "Canada": 2.1, "China": 1.82, "Korea": 1.75, "Switzerland": 1.66, "France": 1.96, "Germany": 1.79, "Israel": 0.21, "Other": 8.66, "Netherlands": 0.35, "Sweden": 0.3, "Spain": 0.25, "Italy": 0.25}, "sector": {"Technology": 25.82, "Financials": 17.24, "Industrials": 14.66, "Consumer Discretionary": 11.62, "Health Care": 8.19, "Energy": 5.09, "Consumer Staples": 3.76, "Basic Materials": 4.54, "Telecommunications": 2.31, "Utilities": 2.7, "Real Estate": 4.07}, "cap": {"Large": 51.12, "Mid": 27.53, "Small": 21.35}}, "holy_trinity": {"name": "The Holy Trinity", "horizon": "Long term", "creator": "Mika Shor", "contents": [{"weight": 67, "label": "Invesco S&P 500 UCITS ETF"}, {"weight": 21, "label": "iShares Core MSCI Europe UCITS ETF"}, {"weight": 12, "label": "Invesco MSCI Emerging Markets UCITS ETF"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 67.0, "United Kingdom": 4.83, "France": 3.57, "Switzerland": 3.15, "Germany": 2.94, "Netherlands": 1.26, "Sweden": 1.05, "Spain": 0.84, "Italy": 0.84, "Denmark": 0.63, "Other": 2.73, "China": 3.36, "Taiwan": 2.4, "India": 2.16, "Korea": 1.44, "Brazil": 0.6, "Saudi Arabia": 0.48, "South Africa": 0.36, "Mexico": 0.36}, "sector": {"Technology": 30.5, "Financials": 15.97, "Health Care": 11.21, "Consumer Discretionary": 10.48, "Industrials": 10.53, "Consumer Staples": 7.35, "Energy": 3.78, "Basic Materials": 3.35, "Telecommunications": 4.28, "Utilities": 1.88, "Real Estate": 0.67}, "cap": {"Large": 95.05, "Mid": 4.95}}, "stocks_100": {"name": "100% Stocks", "horizon": "Long term", "creator": null, "contents": [{"weight": 100, "label": "Invesco FTSE All-World UCITS ETF"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 62.4, "Japan": 6.0, "Taiwan": 3.5, "United Kingdom": 3.1, "Canada": 3.0, "China": 2.6, "Korea": 2.5, "Switzerland": 1.8, "France": 1.8, "Germany": 1.7, "Israel": 0.3, "Other": 11.3}, "sector": {"Technology": 34.1, "Financials": 14.7, "Industrials": 12.8, "Consumer Discretionary": 10.6, "Health Care": 8.2, "Energy": 4.2, "Consumer Staples": 3.8, "Basic Materials": 3.7, "Telecommunications": 3.3, "Utilities": 2.5, "Real Estate": 2.1}, "cap": {"Large": 71.6, "Mid": 20.4, "Small": 8.0}}, "tango": {"name": "Tango", "horizon": "Long term", "creator": "Zeke", "contents": [{"weight": 90, "label": "Invesco MSCI World UCITS ETF"}, {"weight": 10, "label": "Invesco MSCI Emerging Markets UCITS ETF"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 64.8, "Japan": 5.4, "United Kingdom": 3.6, "Canada": 2.7, "France": 2.7, "Germany": 2.25, "Switzerland": 2.25, "Australia": 1.8, "Israel": 0.36, "Other": 4.84, "China": 2.8, "Taiwan": 2.0, "India": 1.8, "Korea": 1.2, "Brazil": 0.5, "Saudi Arabia": 0.4, "South Africa": 0.3, "Mexico": 0.3}, "sector": {"Technology": 26.2, "Financials": 17.5, "Health Care": 11.2, "Consumer Discretionary": 11.3, "Industrials": 10.5, "Consumer Staples": 5.9, "Energy": 4.2, "Basic Materials": 3.5, "Telecommunications": 5.1, "Utilities": 2.8, "Real Estate": 1.8}, "cap": {"Large": 80.5, "Mid": 19.5}}, "second_grader": {"name": "Second-Grader Portfolio", "horizon": "Long term", "creator": "Paul Farrell", "contents": [{"weight": 60, "label": "Invesco S&P 500 UCITS ETF"}, {"weight": 30, "label": "iShares Core MSCI Europe UCITS ETF"}, {"weight": 10, "label": "Harel Tel-Gov General (Israel gov bonds)"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 60.0, "United Kingdom": 6.9, "France": 5.1, "Switzerland": 4.5, "Germany": 4.2, "Netherlands": 1.8, "Sweden": 1.5, "Spain": 1.2, "Italy": 1.2, "Denmark": 0.9, "Other": 2.7, "Israel": 10.0}, "sector": {"Technology": 25.2, "Financials": 14.4, "Health Care": 11.4, "Consumer Discretionary": 9.0, "Industrials": 10.8, "Consumer Staples": 7.5, "Energy": 3.3, "Basic Materials": 2.7, "Telecommunications": 3.3, "Utilities": 1.8, "Real Estate": 0.6, "Bonds": 10.0}, "cap": {"Large": 85.5, "Mid": 4.5, "Bonds": 10.0}}, "bogleheads_3fund": {"name": "Bogleheads 3-Fund", "horizon": "Long term", "creator": "John Bogle's followers", "contents": [{"weight": 60, "label": "Invesco S&P 500 UCITS ETF"}, {"weight": 20, "label": "iShares Core MSCI Europe UCITS ETF"}, {"weight": 20, "label": "Harel Tel-Gov General (Israel gov bonds)"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 60.0, "United Kingdom": 4.6, "France": 3.4, "Switzerland": 3.0, "Germany": 2.8, "Netherlands": 1.2, "Sweden": 1.0, "Spain": 0.8, "Italy": 0.8, "Denmark": 0.6, "Other": 1.8, "Israel": 20.0}, "sector": {"Technology": 24.4, "Financials": 12.2, "Health Care": 9.8, "Consumer Discretionary": 8.0, "Industrials": 9.0, "Consumer Staples": 6.2, "Energy": 2.8, "Basic Materials": 2.2, "Telecommunications": 3.2, "Utilities": 1.6, "Real Estate": 0.6, "Bonds": 20.0}, "cap": {"Large": 77.0, "Mid": 3.0, "Bonds": 20.0}}, "buffett_legacy": {"name": "Warren Buffett's Legacy", "horizon": "Long term", "creator": "Warren Buffett", "contents": [{"weight": 90, "label": "Invesco S&P 500 UCITS ETF"}, {"weight": 10, "label": "Kesem Tel-Gov Shekel 0-2 (short gov bonds)"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 90.0, "Israel": 10.0}, "sector": {"Technology": 34.2, "Financials": 11.7, "Health Care": 9.9, "Consumer Discretionary": 9.0, "Industrials": 8.1, "Consumer Staples": 5.4, "Energy": 2.7, "Basic Materials": 1.8, "Telecommunications": 4.5, "Utilities": 1.8, "Real Estate": 0.9, "Bonds": 10.0}, "cap": {"Large": 90.0, "Bonds": 10.0}}, "unconventional_success": {"name": "Unconventional Success", "horizon": "Medium term", "creator": "David Swensen", "contents": [{"weight": 30, "label": "Invesco S&P 500 UCITS ETF"}, {"weight": 20, "label": "IBI SOL US REIT"}, {"weight": 15, "label": "iShares Core MSCI Europe UCITS ETF"}, {"weight": 15, "label": "IBI Tel-Gov Shekel 5+ (long gov bonds)"}, {"weight": 15, "label": "Kesem Tel-Gov CPI-linked (gov bonds)"}, {"weight": 5, "label": "Invesco MSCI Emerging Markets UCITS ETF"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 50.0, "United Kingdom": 3.45, "France": 2.55, "Switzerland": 2.25, "Germany": 2.1, "Netherlands": 0.9, "Sweden": 0.75, "Spain": 0.6, "Italy": 0.6, "Denmark": 0.45, "Other": 1.7, "Israel": 30.0, "China": 1.4, "Taiwan": 1.0, "India": 0.9, "Korea": 0.6, "Brazil": 0.25, "Saudi Arabia": 0.2, "South Africa": 0.15, "Mexico": 0.15}, "sector": {"Technology": 14.0, "Financials": 8.3, "Health Care": 5.9, "Consumer Discretionary": 5.2, "Industrials": 5.7, "Consumer Staples": 4.0, "Energy": 1.95, "Basic Materials": 1.75, "Telecommunications": 1.95, "Utilities": 0.95, "Real Estate": 20.3, "Bonds": 30.0}, "cap": {"Large": 57.0, "Mid": 11.0, "Small": 2.0, "Bonds": 30.0}}, "margarita": {"name": "Margarita Portfolio", "horizon": "Medium term", "creator": "Scott Burns", "contents": [{"weight": 34, "label": "Invesco S&P 500 UCITS ETF"}, {"weight": 33, "label": "Kesem Tel-Gov CPI-linked (gov bonds)"}, {"weight": 33, "label": "iShares Core MSCI Europe UCITS ETF"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 34.0, "Israel": 33.0, "United Kingdom": 7.59, "France": 5.61, "Switzerland": 4.95, "Germany": 4.62, "Netherlands": 1.98, "Sweden": 1.65, "Spain": 1.32, "Italy": 1.32, "Denmark": 0.99, "Other": 2.97}, "sector": {"Technology": 15.56, "Financials": 11.68, "Health Care": 9.02, "Consumer Discretionary": 6.7, "Industrials": 9.0, "Consumer Staples": 6.33, "Energy": 2.67, "Basic Materials": 2.33, "Telecommunications": 2.03, "Utilities": 1.34, "Real Estate": 0.34, "Bonds": 33.0}, "cap": {"Large": 62.05, "Mid": 4.95, "Bonds": 33.0}}, "fifty_fifty": {"name": "50-50 Portfolio", "horizon": "Medium term", "creator": "Harry Markowitz", "contents": [{"weight": 50, "label": "Invesco FTSE All-World UCITS ETF"}, {"weight": 50, "label": "Harel Tel-Gov General (Israel gov bonds)"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 31.2, "Japan": 3.0, "Taiwan": 1.75, "United Kingdom": 1.55, "Canada": 1.5, "China": 1.3, "Korea": 1.25, "Switzerland": 0.9, "France": 0.9, "Germany": 0.85, "Israel": 50.15, "Other": 5.65}, "sector": {"Technology": 17.05, "Financials": 7.35, "Industrials": 6.4, "Consumer Discretionary": 5.3, "Health Care": 4.1, "Energy": 2.1, "Consumer Staples": 1.9, "Basic Materials": 1.85, "Telecommunications": 1.65, "Utilities": 1.25, "Real Estate": 1.05, "Bonds": 50.0}, "cap": {"Large": 35.8, "Mid": 10.2, "Small": 4.0, "Bonds": 50.0}}, "no_brainer": {"name": "No Brainer", "horizon": "Medium term", "creator": "Bill Bernstein", "contents": [{"weight": 25, "label": "Invesco S&P 500 UCITS ETF"}, {"weight": 25, "label": "Kesem S&P SmallCap 600 ETF"}, {"weight": 25, "label": "iShares Core MSCI Europe UCITS ETF"}, {"weight": 25, "label": "Kesem Tel-Gov Shekel 0-2 (short gov bonds)"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 50.0, "United Kingdom": 5.75, "France": 4.25, "Switzerland": 3.75, "Germany": 3.5, "Netherlands": 1.5, "Sweden": 1.25, "Spain": 1.0, "Italy": 1.0, "Denmark": 0.75, "Other": 2.25, "Israel": 25.0}, "sector": {"Technology": 14.75, "Financials": 13.25, "Health Care": 10.5, "Consumer Discretionary": 8.5, "Industrials": 11.0, "Consumer Staples": 5.75, "Energy": 3.25, "Basic Materials": 3.0, "Telecommunications": 1.5, "Utilities": 1.75, "Real Estate": 1.75, "Bonds": 25.0}, "cap": {"Large": 46.25, "Mid": 7.5, "Small": 21.25, "Bonds": 25.0}}, "zeke": {"name": "Zeke Portfolio", "horizon": "Short term", "creator": "Zeke", "contents": [{"weight": 40, "label": "Invesco FTSE All-World UCITS ETF"}, {"weight": 35, "label": "IBI Tel-Gov Shekel 5+ (long gov bonds)"}, {"weight": 15, "label": "SPDR Gold Shares (GLD)"}, {"weight": 10, "label": "Harel Tel-Gov General (Israel gov bonds)"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 24.96, "Japan": 2.4, "Taiwan": 1.4, "United Kingdom": 1.24, "Canada": 1.2, "China": 1.04, "Korea": 1.0, "Switzerland": 0.72, "France": 0.72, "Germany": 0.68, "Israel": 45.12, "Other": 4.52, "Gold": 15.0}, "sector": {"Technology": 13.64, "Financials": 5.88, "Industrials": 5.12, "Consumer Discretionary": 4.24, "Health Care": 3.28, "Energy": 1.68, "Consumer Staples": 1.52, "Basic Materials": 1.48, "Telecommunications": 1.32, "Utilities": 1.0, "Real Estate": 0.84, "Bonds": 45.0, "Gold": 15.0}, "cap": {"Large": 28.64, "Mid": 8.16, "Small": 3.2, "Bonds": 45.0, "Gold": 15.0}}, "all_seasons": {"name": "All Seasons", "horizon": "Short term", "creator": "Ray Dalio", "contents": [{"weight": 40, "label": "IBI Tel-Gov Shekel 5+ (long gov bonds)"}, {"weight": 30, "label": "Invesco FTSE All-World UCITS ETF"}, {"weight": 15, "label": "Harel Tel-Gov General (Israel gov bonds)"}, {"weight": 7.5, "label": "SPDR Gold Shares (GLD)"}, {"weight": 7.5, "label": "Kesem BB Agriculture"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"Israel": 55.09, "United States": 18.72, "Japan": 1.8, "Taiwan": 1.05, "United Kingdom": 0.93, "Canada": 0.9, "China": 0.78, "Korea": 0.75, "Switzerland": 0.54, "France": 0.54, "Germany": 0.51, "Other": 3.39, "Gold": 7.5, "Agriculture": 7.5}, "sector": {"Bonds": 55.0, "Technology": 10.23, "Financials": 4.41, "Industrials": 3.84, "Consumer Discretionary": 3.18, "Health Care": 2.46, "Energy": 1.26, "Consumer Staples": 1.14, "Basic Materials": 1.11, "Telecommunications": 0.99, "Utilities": 0.75, "Real Estate": 0.63, "Gold": 7.5, "Agriculture": 7.5}, "cap": {"Bonds": 55.0, "Large": 21.48, "Mid": 6.12, "Small": 2.4, "Gold": 7.5, "Agriculture": 7.5}}, "permanent": {"name": "Permanent Portfolio", "horizon": "Short term", "creator": "Harry Browne", "contents": [{"weight": 25, "label": "Invesco S&P 500 UCITS ETF"}, {"weight": 25, "label": "IBI Tel-Gov Shekel 5+ (long gov bonds)"}, {"weight": 25, "label": "SPDR Gold Shares (GLD)"}, {"weight": 25, "label": "IBI Tel-Gov Makam (cash / T-bills)"}], "source": "Zeke Stories gallery, fetched 2026-12-27", "country": {"United States": 25.0, "Israel": 25.0, "Gold": 25.0, "Cash": 25.0}, "sector": {"Technology": 9.5, "Financials": 3.25, "Health Care": 2.75, "Consumer Discretionary": 2.5, "Industrials": 2.25, "Consumer Staples": 1.5, "Energy": 0.75, "Basic Materials": 0.5, "Telecommunications": 1.25, "Utilities": 0.5, "Real Estate": 0.25, "Bonds": 25.0, "Gold": 25.0, "Cash": 25.0}, "cap": {"Large": 25.0, "Bonds": 25.0, "Gold": 25.0, "Cash": 25.0}}};
+let benchmark="VT";
+const COMPOSITIONS={
+ "IE00B3RBWM25":{country:{"United States":62,Japan:6,"United Kingdom":4,Canada:3,Other:25},
+  sector:{Technology:25,Financials:16,"Health Care":11,"Consumer Discretionary":10,Other:38},cap:{Large:85,Mid:13,Small:2}},
+ "5123456":{country:{Israel:100},sector:{Financials:35,Technology:30,"Real Estate":12,Other:23},cap:{Large:70,Mid:25,Small:5}},
+ "Equity":{country:{"United States":55,Israel:25,Europe:12,Other:8},
+  sector:{Technology:30,Financials:20,"Health Care":10,Other:40},cap:{Large:80,Mid:15,Small:5}},
+ "Government Bonds":{country:{Israel:100},sector:{Bonds:100},cap:{Bonds:100}}};
+Object.assign(COMPOSITIONS,{"VT": {"country": {"United States": 62.4, "Japan": 6.0, "Taiwan": 3.5, "United Kingdom": 3.1, "Canada": 3.0, "China": 2.6, "Korea": 2.5, "Switzerland": 1.8, "France": 1.8, "Germany": 1.7, "Israel": 0.3, "Other": 11.3}, "sector": {"Technology": 34.1, "Financials": 14.7, "Industrials": 12.8, "Consumer Discretionary": 10.6, "Health Care": 8.2, "Energy": 4.2, "Consumer Staples": 3.8, "Basic Materials": 3.7, "Telecommunications": 3.3, "Utilities": 2.5, "Real Estate": 2.1}, "cap": {"Large": 71.6, "Mid": 20.4, "Small": 8.0}}, "VUAA": {"country": {"United States": 100}, "sector": {"Technology": 38, "Financials": 13, "Health Care": 11, "Consumer Discretionary": 10, "Industrials": 9, "Consumer Staples": 6, "Energy": 3, "Basic Materials": 2, "Telecommunications": 5, "Utilities": 2, "Real Estate": 1}, "cap": {"Large": 100, "Mid": 0, "Small": 0}}, "VHVE": {"country": {"United States": 72, "Japan": 6, "United Kingdom": 4, "Canada": 3, "France": 3, "Germany": 2.5, "Switzerland": 2.5, "Australia": 2, "Israel": 0.4, "Other": 4.6}, "sector": {"Technology": 26, "Financials": 17, "Health Care": 12, "Consumer Discretionary": 11, "Industrials": 11, "Consumer Staples": 6, "Energy": 4, "Basic Materials": 3, "Telecommunications": 5, "Utilities": 3, "Real Estate": 2}, "cap": {"Large": 80, "Mid": 20, "Small": 0}}, "USSC": {"country": {"United States": 100}, "sector": {"Financials": 25, "Industrials": 18, "Consumer Discretionary": 14, "Real Estate": 10, "Energy": 8, "Health Care": 7, "Technology": 6, "Basic Materials": 6, "Consumer Staples": 3, "Utilities": 3}, "cap": {"Large": 0, "Mid": 20, "Small": 80}}, "QQQM": {"country": {"United States": 100}, "sector": {"Technology": 55, "Consumer Discretionary": 18, "Telecommunications": 12, "Health Care": 6, "Consumer Staples": 4, "Industrials": 3, "Financials": 2}, "cap": {"Large": 95, "Mid": 5}}, "SMH": {"country": {"United States": 85, "Taiwan": 10, "Netherlands": 5}, "sector": {"Technology": 100}, "cap": {"Large": 80, "Mid": 20}}, "IBIT": {"country": {"Bitcoin": 100}, "sector": {"Bitcoin": 100}, "cap": {"Bitcoin": 100}}});
+Object.assign(COMPOSITIONS,{"SSAC":COMPOSITIONS["VT"],"MXWO":COMPOSITIONS["VHVE"]||COMPOSITIONS["VT"],"IVOV":{country:{"United States":100},sector:{Financials:22,Industrials:18,"Consumer Discretionary":14,"Health Care":10,Technology:8,Energy:7,"Real Estate":6,Other:15},cap:{Mid:90,Large:5,Small:5}}});
+let holdings=[];let allHoldings=[];const hiddenBrokers=new Set();const submissions={}; // per-broker data stored separately; holdings = visible brokers only
+function syncHoldings(){holdings=allHoldings.filter(h=>!hiddenBrokers.has(h.source));}
+function toggleBroker(src){hiddenBrokers.has(src)?hiddenBrokers.delete(src):hiddenBrokers.add(src);render();}
+const fmtMoney=n=>SYMBOLS[displayCurrency]+Math.round(n/(FX[displayCurrency]||1)).toLocaleString("en-US");
+const ils=n=>`<span class="money" data-ils="${n}">${fmtMoney(n)}</span>`;
+function updateMoney(){document.querySelectorAll(".money").forEach(el=>{el.textContent=fmtMoney(parseFloat(el.dataset.ils));});}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grossILS=h=>h.qty*h.price*(FX[h.currency]||1);
+function taxILS(h){
+  const gross=grossILS(h); if(h.exempt) return 0;
+  if(h.grant){
+    const spot=h.grant.spot,strike=h.grant.strike,fx=FX[h.currency]||1;
+    if(h.grant.track!=="102_capital_gains"||!h.grant.grantPrice)
+      return h.qty*Math.max(0,spot-strike)*0.47*fx;
+    const emp=h.qty*Math.max(0,Math.min(spot,h.grant.grantPrice)-strike);
+    const appr=h.qty*Math.max(0,spot-Math.max(h.grant.grantPrice,strike));
+    return (emp*0.47+appr*0.25)*fx;
+  }
+  if(h.cost==null) return 0;
+  return Math.max(0,gross-h.cost*(FX[h.currency]||1))*0.25;
+}
+const NAME_COMP=[["msci world", {"country": {"United States": 72, "Japan": 6, "United Kingdom": 4, "Canada": 3, "France": 3, "Germany": 2.5, "Switzerland": 2.5, "Australia": 2, "Israel": 0.4, "Other": 4.6}, "sector": {"Technology": 26, "Financials": 17, "Health Care": 12, "Consumer Discretionary": 11, "Industrials": 11, "Consumer Staples": 6, "Energy": 4, "Basic Materials": 3, "Telecommunications": 5, "Utilities": 3, "Real Estate": 2}, "cap": {"Large": 80, "Mid": 20, "Small": 0}}], ["msci emerging", {"country": {"China": 28, "Taiwan": 20, "India": 18, "Korea": 12, "Brazil": 5, "Saudi Arabia": 4, "South Africa": 3, "Mexico": 3, "Other": 7}, "sector": {"Technology": 28, "Financials": 22, "Consumer Discretionary": 14, "Basic Materials": 8, "Industrials": 6, "Energy": 6, "Telecommunications": 6, "Consumer Staples": 5, "Health Care": 4, "Utilities": 1}, "cap": {"Large": 85, "Mid": 15, "Small": 0}}], ["nasdaq", {"country": {"United States": 100}, "sector": {"Technology": 58, "Consumer Discretionary": 18, "Health Care": 6, "Telecommunications": 5, "Industrials": 4, "Consumer Staples": 4, "Financials": 2, "Other": 3}, "cap": {"Large": 100}}], ["s&p 500", {"country": {"United States": 100}, "sector": {"Technology": 38, "Financials": 13, "Health Care": 11, "Consumer Discretionary": 10, "Industrials": 9, "Consumer Staples": 6, "Energy": 3, "Basic Materials": 2, "Telecommunications": 5, "Utilities": 2, "Real Estate": 1}, "cap": {"Large": 100, "Mid": 0, "Small": 0}}], ["ftse all-world", {"country": {"United States": 62.4, "Japan": 6.0, "Taiwan": 3.5, "United Kingdom": 3.1, "Canada": 3.0, "China": 2.6, "Korea": 2.5, "Switzerland": 1.8, "France": 1.8, "Germany": 1.7, "Israel": 0.3, "Other": 11.3}, "sector": {"Technology": 34.1, "Financials": 14.7, "Industrials": 12.8, "Consumer Discretionary": 10.6, "Health Care": 8.2, "Energy": 4.2, "Consumer Staples": 3.8, "Basic Materials": 3.7, "Telecommunications": 3.3, "Utilities": 2.5, "Real Estate": 2.1}, "cap": {"Large": 71.6, "Mid": 20.4, "Small": 8.0}}], ["liquidity", {"country": {"Israel": 100}, "sector": {"Cash": 100}, "cap": {"Cash": 100}}], ["money market", {"country": {"Israel": 100}, "sector": {"Cash": 100}, "cap": {"Cash": 100}}]];
+function nameComp(h){const n=(h.name||'').toLowerCase();const hit=NAME_COMP.find(([k])=>n.includes(k));return hit?hit[1]:null;}
+const STOCK_META={META:{country:"United States",sector:"Telecommunications",cap:"Large"},MSFT:{country:"United States",sector:"Technology",cap:"Large"},AMZN:{country:"United States",sector:"Consumer Discretionary",cap:"Large"},NVDA:{country:"United States",sector:"Technology",cap:"Large"},AAPL:{country:"United States",sector:"Technology",cap:"Large"},GOOGL:{country:"United States",sector:"Telecommunications",cap:"Large"},GOOG:{country:"United States",sector:"Telecommunications",cap:"Large"}};
+function distribution(dim){
+  const totals={}; let grand=0;
+  for(const h of holdings){const v=grossILS(h); if(v<=0)continue; grand+=v;
+    const comp=COMPOSITIONS[h.isin]||COMPOSITIONS[h.ticker]||COMPOSITIONS[h.tase]||COMPOSITIONS[h.track]||nameComp(h);
+    if(comp&&comp[dim]){let mapped=0;
+      for(const[k,p]of Object.entries(comp[dim])){totals[k]=(totals[k]||0)+v*p/100;mapped+=p;}
+      if(mapped<100)totals["Unmapped"]=(totals["Unmapped"]||0)+v*(100-mapped)/100;
+    }else if(h.asset==="cash"){totals["Cash"]=(totals["Cash"]||0)+v;
+    }else{const sm=STOCK_META[(h.ticker||"").toUpperCase()]||{};const direct={country:h.country||sm.country,sector:h.sector||sm.sector,cap:h.cap||sm.cap}[dim];
+      const bucket=direct||"Unmapped"; totals[bucket]=(totals[bucket]||0)+v;}
+  }
+  const out={}; if(!grand)return out;
+  for(const[k,v]of Object.entries(totals))out[k]=v/grand*100;
+  return out;
+}
+const BUCKET_GROUP={Cash:"Cash",Bitcoin:"Commodities",Gold:"Commodities",Agriculture:"Commodities",Bonds:"Bonds"};
+const NON_STOCK=new Set(Object.keys(BUCKET_GROUP));
+const groupOf=b=>BUCKET_GROUP[b]||"Stocks";
+function sectionHead(name){return `<div class="legend" style="margin-top:14px"><span><b>${esc(name)}</b></span></div>`;}
+function compareOthers(dim){
+  const mine=distribution(dim),bench=BENCHMARKS[benchmark][dim];
+  const trackedGroups=new Set(Object.keys(bench).filter(k=>NON_STOCK.has(k)&&bench[k]>0).map(groupOf));
+  return Object.keys(mine).filter(k=>NON_STOCK.has(k)&&!trackedGroups.has(groupOf(k)))
+    .map(k=>({bucket:k,p:mine[k]})).sort((a,b)=>b.p-a.p);
+}
+function othersHTML(dim){
+  const o=compareOthers(dim); if(!o.length)return "";
+  let last=null,out="";
+  for(const r of o){const g=groupOf(r.bucket);
+    if(g!==last){out+=sectionHead(g+" \u2014 not tracked by "+shortName()+" (% of whole portfolio)");last=g;}
+    out+=`<div class="row"><div class="lbl"><span><b>${esc(r.bucket)}</b> <span class="sub">${r.p.toFixed(1)}%</span></span></div></div>`;}
+  return out;
+}
+function compareRows(dim){
+  const stocksOnly=d=>{const keep=Object.entries(d).filter(([k])=>!NON_STOCK.has(k));
+    const t=keep.reduce((a,[,v])=>a+v,0);const o={};
+    for(const[k,v]of keep)o[k]=t?v/t*100:0;return o;};
+  const mine=stocksOnly(distribution(dim)),bench=stocksOnly(BENCHMARKS[benchmark][dim]);
+  const keys=new Set([...Object.keys(mine),...Object.keys(bench)]);
+  if(dim==="country")keys.add("Israel");
+  const rows=[...keys].map(k=>({bucket:k,p:mine[k]||0,b:bench[k]||0}))
+    .filter(r=>!(r.bucket==="Unmapped"&&r.p<0.05&&r.b<0.05))
+    .sort((a,b)=>{const ord={Stocks:0,Commodities:1,Bonds:2,Cash:3};
+      return ord[groupOf(a.bucket)]-ord[groupOf(b.bucket)]||Math.max(b.p,b.b)-Math.max(a.p,a.b)});
+  for(const pinned of ["Israel","Other"]){
+    const i=rows.findIndex(r=>r.bucket===pinned);
+    if(i>=0){const[row]=rows.splice(i,1);
+      let idx=rows.findIndex(r=>NON_STOCK.has(r.bucket));
+      rows.splice(idx<0?rows.length:idx,0,row);}}
+  return rows;
+}
+const OTHER_NOTE="Other = all countries not listed separately. The benchmark fact sheet groups smaller countries into Other (Israel included); Israel (~0.3% of the world market) is shown separately above Other.";
+function compareHTML(dim){
+  const rows=compareRows(dim),max=Math.max(...rows.flatMap(r=>[r.p,r.b]),1);
+  return `<div class="legend"><span><i class="sq bluebg"></i>Portfolio</span><span><i class="sq greybg"></i>${esc(shortName())}</span><span class="right">Δ vs ${esc(shortName())}</span></div>`+
+   (()=>{let last=null,out="";for(const r of rows){const g=groupOf(r.bucket);
+     if(g!==last){out+=sectionHead(g);last=g;}
+     const d=r.p-r.b,click=false;
+     out+=`<div class="row${click?" clickable":""}"${click?' onclick="this.classList.toggle(\'open\')" title="Click to show/hide bars"':""}><div class="lbl"><span>${click?'<span class="chev">▸</span> ':""}<b>${esc(r.bucket)}</b> <span class="sub">${r.p.toFixed(1)}% vs ${r.b.toFixed(1)}%</span></span>
+   <span class="pill ${d>=0?"pos":"neg"}">${d>=0?"+":""}${d.toFixed(1)}%</span></div>
+   <div class="${click?"bars":""}"><div class="track"><div class="fill grad" style="width:${r.p/max*100}%"></div></div>
+   <div class="track h7"><div class="fill greybg" style="width:${r.b/max*100}%"></div></div></div></div>`;}return out;})()+
+   (dim==="country"?`<p class="note">${OTHER_NOTE}</p>`:"");
+}
+function typesHTML(){
+  const split=d=>{const o={Stocks:0};for(const[k,v]of Object.entries(d)){
+    if(NON_STOCK.has(k))o[k]=(o[k]||0)+v;else o.Stocks+=v;}return o;};
+  const m=split(distribution("sector")),b=split(BENCHMARKS[benchmark].sector);
+  const rows=["Stocks","Bitcoin","Gold","Agriculture","Bonds","Cash"]
+    .filter(k=>m[k]||b[k]).map(k=>({bucket:k,p:m[k]||0,b:b[k]||0}));
+  const max=Math.max(...rows.flatMap(r=>[r.p,r.b]),1);
+  return `<div class="legend"><span><i class="sq bluebg"></i>Portfolio</span><span><i class="sq greybg"></i>${esc(shortName())}</span><span class="right">Δ vs ${esc(shortName())}</span></div>`+
+   rows.map(r=>{const d=r.p-r.b;return `<div class="row"><div class="lbl"><span><b>${esc(r.bucket)}</b> <span class="sub">${r.p.toFixed(1)}% vs ${r.b.toFixed(1)}%</span></span>
+   <span class="pill ${d>=0?"pos":"neg"}">${d>=0?"+":""}${d.toFixed(1)}%</span></div>
+   <div class="track"><div class="fill grad" style="width:${r.p/max*100}%"></div></div>
+   <div class="track h7"><div class="fill greybg" style="width:${r.b/max*100}%"></div></div></div>`}).join("");
+}
+let countryView="delta";
+function countryViewChanged(v){countryView=v;document.getElementById("view-delta").classList.toggle("on",v==="delta");document.getElementById("view-weights").classList.toggle("on",v==="weights");render();}
+function deltaHTML(){
+  const rows=compareRows("country"),max=Math.max(...rows.map(r=>Math.abs(r.p-r.b)),1);
+  let last=null,out="";
+  for(const r of rows){const g=groupOf(r.bucket);
+   if(g!==last){out+=sectionHead(g);last=g;}
+   const d=r.p-r.b,w=Math.abs(d)/max*50,left=d>=0?50:50-w;
+   const wmax=Math.max(r.p,r.b,1);
+   out+=`<div class="row clickable" onclick="var b=this.querySelector('.bars');b.style.display=b.style.display==='none'?'block':'none'" title="Click to show country weights">
+   <div class="drow"><span class="dname"><span class="chev">▸</span> ${esc(r.bucket)}</span><div class="dtrack"><div class="dmid"></div>
+   <div class="dfill ${d>=0?"g":"r"}" style="left:${left}%;width:${w}%"></div></div>
+   <span class="dval ${d>=0?"pos-t":"neg-t"}">${d>=0?"+":""}${d.toFixed(1)}%</span></div>
+   <div class="bars" style="display:none"><div class="lbl"><span><b>${esc(r.bucket)}</b> <span class="sub">Portfolio ${r.p.toFixed(1)}% vs ${esc(shortName())} ${r.b.toFixed(1)}%</span></span></div>
+   <div class="track"><div class="fill grad" style="width:${r.p/wmax*100}%"></div></div>
+   <div class="track h7"><div class="fill greybg" style="width:${r.b/wmax*100}%"></div></div></div></div>`;}
+  return out+
+   `<small>Green = overweight · Red = underweight</small>`+
+   `<p class="note">${OTHER_NOTE}</p>`;
+}
+const EXCH={NASDAQ:"NASDAQ",NYSE:"NYSE",AMEX:"NYSEAMERICAN",ARCA:"NYSEARCA",LSE:"LON",LSEETF:"LON",TASE:"TLV",XETRA:"ETR"};
+function openLink(e,url){e.preventDefault();e.stopPropagation();const w=window.open(url,"_blank","noopener");if(!w)window.location.href=url;return false;}
+const NAME_TICKER=[["msci world","MXWO","LSE"],["msci emerging","MXFS","LSE"],["nasdaq-100 swap","EQQS","LSE"],["nasdaq-100","EQQS","LSE"],["s&p 500 ucits","SPXS","LSE"],["ftse all-world","FWRA","LSE"]];
+function nameTicker(h){const n=(h.name||"").toLowerCase();const hit=NAME_TICKER.find(([k])=>n.includes(k));return hit?{ticker:hit[1],exchange:hit[2]}:null;}
+function yahooURL(h){if(!h.ticker){const nt=nameTicker(h);if(nt)return yahooURL({...h,...nt});
+  if(h.asset==="etf"||h.asset==="stock"||h.asset==="fund_track")return "https://finance.yahoo.com/lookup?s="+encodeURIComponent(h.name);return null;}if(!h.ticker)return null;let t=h.ticker.toUpperCase();const ex=(h.exchange||"").toUpperCase();if(ex.includes("LSE"))t+=".L";else if(ex==="TASE")t+=".TA";else if(ex.includes("XETRA")||ex==="IBIS")t+=".DE";else if(ex==="SIX")t+=".SW";else if(ex==="TSX")t+=".TO";else if(ex==="ASX")t+=".AX";return "https://finance.yahoo.com/quote/"+encodeURIComponent(t);}
+function financeURL(h){
+  if(h.ticker){const e=EXCH[(h.exchange||"").toUpperCase()];
+    return e?`https://www.google.com/finance/quote/${encodeURIComponent(h.ticker.toUpperCase())}:${e}`
+            :`https://www.google.com/finance/search?q=${encodeURIComponent(h.ticker.toUpperCase())}`;}
+  const nt=nameTicker(h);if(nt)return financeURL({...h,...nt});
+  if(h.asset==="etf"||h.asset==="stock"||h.asset==="fund_track"||h.tase)return `https://www.google.com/finance/search?q=${encodeURIComponent(h.name)}`;
+  return null;
+}
+function unified(){
+  const groups={};
+  for(const h of holdings){
+    if(h.asset==="cash"&&Math.abs(grossILS(h))<0.5)continue;
+    const key=h.ticker?"t:"+h.ticker.toUpperCase():h.isin?"i:"+h.isin:h.tase?"s:"+h.tase:"n:"+h.name.toLowerCase();
+    const g=groups[key]??={name:h.name,ticker:h.ticker,sources:[],breakdown:[],gross:0,net:0,url:financeURL(h),yurl:yahooURL(h),asset:h.asset,currency:h.currency,yieldIncome:0};
+    if(g.name.startsWith("ESOP grant")&&!h.name.startsWith("ESOP grant"))g.name=h.name;
+    if(!g.sources.includes(h.source))g.sources.push(h.source);
+    if(!g.url)g.url=financeURL(h);if(!g.yurl)g.yurl=yahooURL(h);
+    const gr=grossILS(h),net=gr-taxILS(h);
+    g.breakdown.push({source:h.source,name:h.name,gross:gr});
+    g.gross+=gr;g.net+=net;const y=yieldPct(h);if(y!=null)g.yieldIncome+=gr*y/100;
+  }
+  return Object.values(groups).sort((a,b)=>b.gross-a.gross);
+}
+const TICKER_YIELD={VT:1.8,VUAA:1.2,VHVE:2.0,USSC:1.6,QQQM:0.6,SMH:0.4,IBIT:0,IVOV:1.4,SSAC:1.8,MXWO:1.5,MXFS:2.2,AMZN:0,MSFT:0.7,NVDA:0.03,META:0.3,AAPL:0.4,GOOGL:0.5,GOOG:0.5};
+const CASH_YIELD={USD:3.64,EUR:1.9,GBP:3.52,ILS:0};
+function yieldPct(h){
+  const name=(h.name||"").toLowerCase();
+  if(name.includes("\u05db\u05e1\u05e4\u05d9\u05ea")||name.includes("money market")||name.includes("makam"))return 3.1;
+  if(h.asset==="cash"){
+    if(name.startsWith("dividends receivable"))return 0;
+    const r=CASH_YIELD[(h.currency||"").toUpperCase()]; if(r==null)return null;
+    const amt=h.qty*h.price;
+    if((h.currency||"").toUpperCase()==="USD"&&amt>0)return +(r*Math.max(0,amt-10000)/amt).toFixed(2);
+    return r;
+  }
+  if(h.ticker&&TICKER_YIELD[h.ticker.toUpperCase()]!=null)return TICKER_YIELD[h.ticker.toUpperCase()];
+  if(h.asset==="etf"||h.asset==="fund_track")return 1.5;
+  return h.asset==="stock"?null:0;
+}
+function sentimentHTML(g){
+  if(g.asset==="etf"||g.asset==="fund_track")return `N/A — fund/ETF; use look-through constituents`;
+  return `N/A — no coverage`;
+}
+const DESC={VHVE:"Tracks FTSE Developed Index — holds 1,908 of 1,902 index stocks.",VUAA:"Tracks S&P 500 Index — holds ~500 of 500 index stocks.",USSC:"Tracks MSCI USA Small Cap Value Weighted Index — holds ~1,646 of ~1,614 index stocks.",QQQM:"Tracks Nasdaq-100 Index — holds 101 of 100 index stocks.",SMH:"Tracks MVIS US Listed Semiconductor 25 Index — holds 25 of 25 index stocks.",VT:"Tracks FTSE Global All Cap Index — holds 10,142 of 10,194 index stocks.",IBIT:"Spot Bitcoin, no index.",IVOV:"Tracks S&P MidCap 400 Value Index — US mid-cap value stocks.",SSAC:"Tracks MSCI ACWI Index — large/mid-cap, developed + emerging markets.",MXWO:"Tracks MSCI World Index — large/mid-cap, 23 developed markets.",MXFS:"Tracks MSCI Emerging Markets Index — large/mid-cap, emerging markets.",AMZN:"Amazon — e-commerce, AWS.",MSFT:"Microsoft — software, Azure, AI.",NVDA:"Nvidia — GPUs, AI chips.",META:"Meta — Facebook, Instagram, WhatsApp.",AAPL:"Apple — iPhone, Mac, services.",GOOGL:"Alphabet — search, ads, YouTube, cloud.",GOOG:"Alphabet — search, ads, YouTube, cloud."};
+const OFFICIAL_FETCHED={};
+const NAME_DESC=[
+ ["msci world","Tracks MSCI World Index — large/mid-cap stocks in 23 developed markets; synthetic (swap) replication, ~1,282 index stocks."],
+ ["msci emerging","Tracks MSCI Emerging Markets Index — large/mid-cap stocks across emerging markets; synthetic (swap) replication, ~1,168 index stocks."],
+ ["nasdaq-100","Tracks Nasdaq-100 Index — 100 largest non-financial Nasdaq stocks; synthetic (swap) replication."],
+ ["nasdaq 100","Tracks Nasdaq-100 Index — 100 largest non-financial Nasdaq stocks; synthetic (swap) replication."],
+ ["s&p 500","Tracks S&P 500 Index — 500 large US stocks."],
+ ["ftse all-world","Tracks FTSE All-World Index — large/mid-cap stocks in developed + emerging markets."],
+ ["ftse developed","Tracks FTSE Developed Index — large/mid-cap stocks in developed markets."],
+ ["liquidity","ILS money-market fund — short-term government bonds and makam (≤13 months), AA-rated or state-issued; cash-like."],
+ ["money market","Money-market fund — short-term, high-quality debt; cash-like."]];
+function nameDesc(g){const n=(g.name||"").toLowerCase();const hit=NAME_DESC.find(([k])=>n.includes(k));return hit?hit[1]:null;}
+
+function officialURL(g){const t=(g.ticker||"").toLowerCase(),n=g.name.toUpperCase();
+ if(/VANG/.test(n))return "https://investor.vanguard.com/investment-products/etfs/profile/"+t;
+ if(/VANECK/.test(n))return "https://www.vaneck.com/us/en/investments/"+t+"-etf/";
+ if(/INVESCO/.test(n))return "https://www.invesco.com/us/en/financial-products/etfs/invesco-"+t+".html";
+ if(/ISHARES|BLACKROCK/.test(n))return "https://www.ishares.com/us/products/etf-investments#!type=ishares&tab=overview&view=keyFacts&fac=43511&fac=43512&fac=43513&fac=43514&fac=43515&fac=43516&fac=43517&fac=43518&fac=43519&fac=43520&fac=43521&fac=43522&fac=43523&fac=43524&fac=43525&fac=43526&fac=43527&fac=43528&fac=43529&fac=43530";
+ if(/SPDR|STATE STREET|SS /.test(n))return "https://www.ssga.com/us/en/intermediary/etfs/"+t;
+ if(/SCHWAB/.test(n))return "https://www.schwabassetmanagement.com/products/"+t;
+ return null;}
+async function fetchOfficialDesc(g){const t=(g.ticker||"").toUpperCase();const key=t||("name:"+(g.name||"").toLowerCase());
+ if((t&&DESC[t])||nameDesc(g)||DESC[key]||OFFICIAL_FETCHED[key])return;OFFICIAL_FETCHED[key]=1;
+ const url=t?officialURL(g):"https://duckduckgo.com/html/?q="+encodeURIComponent(g.name+" ETF tracks index objective");if(!url)return;
+ try{const r=await fetch("https://r.jina.ai/"+url);if(!r.ok)return;const txt=await r.text();
+  const clean=txt.replace(/\s+/g," ");
+  const m=clean.match(/(The (?:fund|ETF|investment objective)[^.]{40,320}\.)/i)||clean.match(/([^.]{40,320}seeks to track[^.]*\.)/i)||clean.match(/([^.]{40,320}investment objective[^.]*\.)/i);
+  if(m){DESC[key]=m[1].trim().slice(0,140);render();}}catch(e){}}
+let popFor=null;function showDesc(el,title,body){const pop=document.getElementById("pop");if(popFor===el&&pop.classList.contains("on")){pop.classList.remove("on");popFor=null;return;}popFor=el;document.getElementById("pop-title").textContent=title;document.getElementById("pop-body").textContent=body;const r=el.getBoundingClientRect();pop.style.left=Math.min(r.left,innerWidth-360)+"px";pop.style.top=(r.bottom+8)+"px";pop.classList.add("on");}if(document.addEventListener)document.addEventListener("click",e=>{const pop=document.getElementById("pop");if(popFor&&e.target!==popFor&&!pop.contains(e.target)){pop.classList.remove("on");popFor=null;}});
+function closeDesc(){document.getElementById("modal-bg").classList.remove("on");}
+function describe(g){if(g.ticker&&DESC[g.ticker.toUpperCase()])return DESC[g.ticker.toUpperCase()];
+ const nd=nameDesc(g);if(nd)return nd;
+ if(DESC["name:"+(g.name||"").toLowerCase()])return DESC["name:"+(g.name||"").toLowerCase()];
+ if(g.asset==="etf")return "ETF tracking an index.";
+ if(g.asset==="stock")return "Individual stock.";
+ if(g.asset==="fund_track")return "Fund investment track.";
+ if(g.name.startsWith("Dividends receivable"))return "Declared dividend not yet paid.";
+ if(g.asset==="cash")return "Cash balance.";
+ return g.name;}
+function cashCell(g,v){if(g.asset!=="cash"||g.name.startsWith("Dividends receivable")||!g.currency)return ils(v);const orig=(SYMBOLS[g.currency]||"")+Math.round(v/(FX[g.currency]||1)).toLocaleString("en-US");return orig+` <span class="sub">(${ils(v)})</span>`;}
+function rowHTML(g){
+  return `<tr><td class="strong"><span style="cursor:pointer" onclick="showDesc(this,this.textContent,this.parentNode.querySelector('.hdesc').textContent)">${esc(g.name)}</span><div class="hdesc sub" style="display:none;font-weight:400;margin-top:4px;max-width:420px;white-space:normal">${esc(describe(g))}</div>
+     ${g.ticker?`<span class="sub"> (${esc(g.ticker)})</span>`:""}</td>
+     <td style="white-space:nowrap">${g.url?`<a class="fin" href="${g.url}" target="_blank" rel="noopener noreferrer" title="Google Finance" onclick="return openLink(event,this.href)">Google ↗</a>`:""}${g.yurl?` <a class="fin" href="${g.yurl}" target="_blank" rel="noopener noreferrer" title="Yahoo Finance" onclick="return openLink(event,this.href)">Yahoo ↗</a>`:""}</td>
+     <td>${g.sources.map(src=>`<span class="badge" title="${esc(g.breakdown.filter(b=>b.source===src).map(b=>b.name+": "+fmtMoney(b.gross)).join("\n"))}">${esc(src)}</span>`).join("")}</td>
+     <td class="strong">${cashCell(g,g.gross)}</td><td class="blue strong">${cashCell(g,g.net)}</td>
+     <td class="sub">${g.gross?(g.yieldIncome/g.gross*100).toFixed(2)+"%":"—"}</td>
+     <td class="sub">${sentimentHTML(g)}</td></tr>`;
+}
+function renderHoldings(q=""){
+  q=q.toLowerCase();
+  const all=unified().filter(g=>(g.name+" "+(g.ticker||"")+" "+g.sources.join(" ")).toLowerCase().includes(q));
+  const isComm=g=>{const c=COMPOSITIONS[g.ticker];
+        return ["IBIT","FBTC","GBTC","GLD","IAU","SLV","DBC"].includes(g.ticker)
+          ||(c&&Object.keys(c.sector).some(k=>["Bitcoin","Gold","Agriculture"].includes(k)));};
+  const rows=all.filter(g=>g.asset!=="cash"),
+        comms=rows.filter(isComm),
+        etfs=rows.filter(g=>!isComm(g)&&(g.asset==="etf"||g.asset==="fund_track")),
+        stocks=rows.filter(g=>!isComm(g)&&g.asset!=="etf"&&g.asset!=="fund_track"),
+        divs=all.filter(g=>g.asset==="cash"&&g.name.startsWith("Dividends receivable")),
+        cash=all.filter(g=>g.asset==="cash"&&!g.name.startsWith("Dividends receivable")&&Math.abs(g.gross)>0.01);
+  const show=(id,on)=>{const el=document.getElementById(id);if(el){el.classList.toggle("on",!!on);el.style.display="";}};
+  const anyComm=holdings.some(h=>["IBIT","FBTC","GBTC","GLD","IAU","SLV","DBC"].includes(h.ticker));
+  show("grossnet-card",holdings.length);show("types-card",holdings.length);show("stocks-title",holdings.some(h=>h.asset!=="cash"));
+  show("etf-section",holdings.some(h=>h.asset==="etf"||h.asset==="fund_track"));
+  show("charts-grid",holdings.some(h=>h.asset!=="cash"));
+  show("comm-title",anyComm);show("comm-section",anyComm);
+  show("div-title",holdings.some(h=>h.name.startsWith("Dividends receivable")));
+  show("cash-title",cash.length);
+  document.getElementById("etf-holdings").innerHTML=etfs.length?etfs.map(rowHTML).join("")
+    :`<tr><td colspan="6" class="sub">No holdings yet — add a statement above.</td></tr>`;
+  show("stock-section",stocks.length);
+  document.getElementById("stock-holdings").innerHTML=stocks.map(rowHTML).join("");
+  document.getElementById("comm-holdings").innerHTML=comms.length?comms.map(rowHTML).join(""):`<tr><td colspan="6" class="sub">No commodity holdings yet — add a statement above.</td></tr>`;
+  const sec=document.getElementById("cash-section");
+  show("cash-section",cash.length);
+  document.getElementById("cash-holdings").innerHTML=cash.map(rowHTML).join("");
+  const dsec=document.getElementById("div-section");
+  show("div-section",divs.length);
+  document.getElementById("div-holdings").innerHTML=divs.map(rowHTML).join("");
+  const wy=rs=>{const t=rs.reduce((a,g)=>a+g.gross,0);return t?(rs.reduce((a,g)=>a+g.yieldIncome,0)/t*100).toFixed(2):null;};
+  const ytxt=rs=>rs.length&&wy(rs)!=null?
+    ils(rs.reduce((a,g)=>a+g.gross,0))+" total · expected yield ~"+wy(rs)+"%/yr · ~"+
+    ils(rs.reduce((a,g)=>a+g.yieldIncome,0))+"/yr":"";
+  document.getElementById("etf-yield").innerHTML=ytxt(etfs);
+  document.getElementById("stock-yield").innerHTML=ytxt(stocks);
+  document.getElementById("comm-total").innerHTML=comms.length?
+    ils(comms.reduce((a,g)=>a+g.gross,0))+" total":"";
+  document.getElementById("div-total").innerHTML=divs.length?
+    ils(divs.reduce((a,g)=>a+g.gross,0))+" total":"";
+  document.getElementById("cash-total").innerHTML=cash.length?
+    ils(cash.reduce((a,g)=>a+g.gross,0))+" total · expected yield ~"+wy(cash)+"%/yr · ~"+
+    ils(cash.reduce((a,g)=>a+g.yieldIncome,0))+"/yr":"";
+}
+const eyeBtn=(n,hidden)=>`<button title="${hidden?"Show":"Hide"} ${esc(n)}" aria-label="${hidden?"Show":"Hide"} ${esc(n)}" onclick="toggleBroker('${esc(n)}')" style="position:absolute;top:14px;right:14px;background:none;border:none;padding:4px;cursor:pointer;color:${hidden?"#b6bfcc":"#8a94a6"}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>${hidden?'<line x1="2" y1="2" x2="22" y2="22"/>':""}</svg></button>`;
+
+const TOP10={
+ VT:{AAPL:4.56,MSFT:3.23,NVDA:3.17,GOOGL:2.77,AMZN:2.24,TSM:1.51,AVGO:1.35,META:1.24,TSLA:1.08,LLY:0.99},
+ SSAC:{AAPL:4.56,MSFT:3.23,NVDA:3.17,GOOGL:2.77,AMZN:2.24,TSM:1.51,AVGO:1.35,META:1.24,TSLA:1.08,LLY:0.99},
+ VHVE:{AAPL:6.0,MSFT:4.3,NVDA:4.2,GOOGL:3.7,AMZN:3.0,AVGO:1.8,META:1.7,TSLA:1.4,LLY:1.3,JPM:1.1},
+ MXWO:{AAPL:6.0,MSFT:4.3,NVDA:4.2,GOOGL:3.7,AMZN:3.0,AVGO:1.8,META:1.7,TSLA:1.4,LLY:1.3,JPM:1.1},
+ VUAA:{AAPL:7.3,MSFT:5.2,NVDA:5.1,GOOGL:4.4,AMZN:3.6,AVGO:2.2,META:2.0,TSLA:1.7,LLY:1.6,BRK:1.4},
+ QQQM:{AAPL:7.51,MSFT:5.18,NVDA:5.11,AMZN:4.44,AVGO:4.25,META:3.65,TSLA:3.48,MU:3.45,AMD:3.44,WMT:3.02},
+ SMH:{NVDA:15.19,TSM:9.41,AVGO:7.50,TXN:6.17,AMD:6.00,MU:5.16,ADI:4.82,AMAT:4.60,ASML:4.48,QCOM:4.42},
+ MXFS:{TSM:12.0,TCEHY:6.0,SSNLF:5.0,BABA:4.0,HXSCF:3.0,RELIANCE:2.0,INFY:1.8,HDFCBANK:1.7,MTN:1.5,PDD:1.4}
+};
+TOP10.EUROPE={ASML:4.0,SAP:3.5,MC:3.0,NESN:2.8,ROG:2.5,NOVN:2.4,SHEL:2.3,HSBA:2.2,AZN:2.1,SIE:2.0};
+const NAME_TOP10=[["msci europe",TOP10.EUROPE],["msci world",TOP10.MXWO],["msci emerging",TOP10.MXFS],["nasdaq",TOP10.QQQM],["s&p 500",TOP10.VUAA],["ftse all-world",TOP10.VT],["ftse developed",TOP10.VHVE]];
+
+function benchmarkStockDist(){
+  const b=BENCHMARKS[benchmark];const totals={};let stockWeight=0,others=0;
+  for(const c of (b.contents||[])){
+    const label=(c.label||"").toLowerCase();
+    if(/bond|gold|cash|makam|tel-gov|agriculture|reit/.test(label))continue;
+    stockWeight+=c.weight;
+    const top=/ftse all-world|total world/.test(label)?TOP10.VT
+      :/s&p 500/.test(label)?TOP10.VUAA
+      :/msci world/.test(label)?TOP10.MXWO
+      :/msci emerging/.test(label)?TOP10.MXFS
+      :/msci europe/.test(label)?TOP10.EUROPE:null;
+    if(!top){others+=c.weight;continue;}
+    let mapped=0;for(const[t,w]of Object.entries(top)){totals[t]=(totals[t]||0)+c.weight*w/100;mapped+=w;}
+    others+=c.weight*(100-mapped)/100;
+  }
+  if(!stockWeight)return{Others:100};
+  const out={};for(const[t,v]of Object.entries(totals))out[t]=v/stockWeight*100;
+  out.Others=others/stockWeight*100;return out;
+}
+let selectedStock=null;
+function pressStock(t){selectedStock=selectedStock===t?null:t;render();}
+function stockDistHTML(){
+  const totals={};let grand=0,others=0;
+  for(const h of holdings){const v=grossILS(h);if(v<=0||h.asset==="cash")continue;
+    const comp=COMPOSITIONS[h.ticker]||nameComp(h);
+    if(comp&&comp.sector&&(comp.sector.Bitcoin||comp.sector.Gold||comp.sector.Cash))continue;
+    grand+=v;
+    if(h.asset==="stock"){const k=(h.ticker||h.name).toUpperCase();totals[k]=(totals[k]||0)+v;continue;}
+    const top=TOP10[(h.ticker||"").toUpperCase()]||(NAME_TOP10.find(([k])=>(h.name||"").toLowerCase().includes(k))||[])[1];
+    if(!top){others+=v;continue;}
+    let mapped=0;for(const[t,w]of Object.entries(top)){totals[t]=(totals[t]||0)+v*w/100;mapped+=w;}
+    others+=v*(100-mapped)/100;
+  }
+  if(!grand)return '<p class="sub">Add a statement to see this chart.</p>';
+  const rows=Object.entries(totals).map(([t,v])=>[t,v/grand*100]).sort((a,b)=>b[1]-a[1]);
+  let tiny=0;const kept=[];
+  rows.forEach(([t,pct],i)=>{if(i>=10||pct<0.1)tiny+=pct;else kept.push([t,pct]);});
+  kept.push(["Others",others/grand*100+tiny]);
+  const totalPct=kept.reduce((a,r)=>a+r[1],0)||100;
+  rows.length=0;for(const[t,pct]of kept)rows.push([t,pct/totalPct*100]);
+  const COLORS=["#5b9bf8","#2fd4e8","#a78bfa","#f472b6","#fb923c","#4ade80","#facc15","#2dd4bf","#818cf8","#fb7185","#a3e635","#c084fc","#38bdf8","#e879f9","#34d399","#fbbf24"];
+  const bench=benchmarkStockDist();
+  for(const t of Object.keys(bench))if(!rows.some(r=>r[0]===t)&&bench[t]>=0.5)rows.splice(rows.length-1,0,[t,0]);
+  let angle=-Math.PI/2;const cx=150,cy=150,r=140;let slices="",legend="";
+  rows.forEach(([t,pct],i)=>{
+    const col=t==="Others"?"#cbd5e1":COLORS[i%COLORS.length];
+    const sweep=pct/100*Math.PI*2;
+    if(pct>0){
+      const x1=cx+r*Math.cos(angle),y1=cy+r*Math.sin(angle),x2=cx+r*Math.cos(angle+sweep),y2=cy+r*Math.sin(angle+sweep);
+      const sel=selectedStock===t,dim=selectedStock&&!sel;
+      const mid=angle+sweep/2,dx=sel?18*Math.cos(mid):0,dy=sel?18*Math.sin(mid):0;
+      slices+=pct>=99.9?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" opacity="${dim?0.45:1}"/>`
+        :`<path transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)})" d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${sweep>Math.PI?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${col}" opacity="${dim?0.45:1}" stroke="#fff" stroke-width="2" style="cursor:pointer" onclick="pressStock('${esc(t)}')"><title>${esc(t)} ${pct.toFixed(1)}%</title></path>`;
+    }
+    angle+=sweep;
+    legend+=`<tr onclick="pressStock('${esc(t)}')" style="cursor:pointer;${selectedStock===t?"background:#eff6ff;font-weight:700":""}"><td><span style="width:12px;height:12px;border-radius:3px;background:${col};display:inline-block;margin-right:8px"></span><b>${esc(t)}</b></td><td>${pct.toFixed(1)}%</td><td>${(bench[t]||0).toFixed(1)}%</td><td style="color:${pct-(bench[t]||0)>=0?"#16a34a":"#dc2626"};font-weight:700">${pct-(bench[t]||0)>=0?"+":""}${(pct-(bench[t]||0)).toFixed(1)}%</td></tr>`;
+  });
+  return `<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center"><svg viewBox="-22 -22 344 344" style="width:320px;height:320px;max-width:100%">${selectedStock?"":'<circle cx="150" cy="150" r="140" fill="#cbd5e1"/>'}${slices}</svg><div style="min-width:340px;flex:1"><table><thead><tr><th>Stock</th><th>You</th><th>${esc(shortName())}</th><th>Difference</th></tr></thead><tbody>${legend}</tbody></table><p class="sub" style="margin-top:8px">Benchmark stocks computed the same way: top 10 of each stock fund in ${esc(shortName())}, renormalized to its stock portion.</p></div></div>`;
+}
+function render(){
+  highlightRef();
+  syncHoldings();
+  const loaded=[...new Set(allHoldings.map(h=>h.source))];
+  const accounts={};
+  for(const h of holdings){const a=accounts[h.source]??={gross:0,tax:0,count:0,cash:0,divs:0,yi:0};
+    a.gross+=grossILS(h);a.tax+=taxILS(h);const y=yieldPct(h);if(y!=null)a.yi+=grossILS(h)*y/100;
+    if(h.asset==="cash"&&h.name.startsWith("Dividends receivable"))a.divs+=grossILS(h);else if(h.asset==="cash")a.cash+=grossILS(h);else a.count++;}
+  const total=Object.values(accounts).reduce((s,a)=>s+a.gross,0);
+  const tax=Object.values(accounts).reduce((s,a)=>s+a.tax,0);
+  document.getElementById("kpi-gross").innerHTML=ils(total);
+  document.getElementById("kpi-net").innerHTML=ils(total-tax);
+  document.getElementById("kpi-tax").innerHTML=ils(tax);
+  document.getElementById("accounts").innerHTML=loaded.map(n=>{const a=accounts[n];
+   if(!a)return `<div class="card" style="position:relative;opacity:.55"><div class="eyebrow">${esc(n)}</div>${eyeBtn(n,true)}<div class="acctval" style="color:#b6bfcc">Hidden</div><div class="sub">Not included in totals or charts. Press the eye to show.</div></div>`;
+   return `
+   <div class="card" style="position:relative"><div class="eyebrow">${esc(n)}</div>${eyeBtn(n,false)}<div class="acctval">${ils(a.gross)}</div>
+   <div class="sub">Est. net <b class="blue">${ils(a.gross-a.tax)}</b> · tax ${ils(a.tax)}</div>
+   ${(a.cash||a.divs)?`<div class="sub">Stocks &amp; funds ${ils(a.gross-a.cash-a.divs)} · Dividends ${ils(a.divs)} · Cash ${ils(a.cash)}</div>`:""}
+   <div class="sub">Expected yield ~${a.gross?(a.yi/a.gross*100).toFixed(2):0}%/yr · ~${ils(a.yi)}/yr</div>
+   <div class="minitrack"><div class="minifill" style="width:${total?a.gross/total*100:0}%"></div></div>
+   <div class="faint">${total?(a.gross/total*100).toFixed(1):0}% of portfolio · ${a.count} holdings</div></div>`;}).join("");
+  const max=Math.max(...Object.values(accounts).map(a=>a.gross),1);
+  document.getElementById("grossnet").innerHTML=Object.keys(accounts).length?Object.entries(accounts).map(([n,a])=>`
+   <div class="row"><div class="lbl"><b>${esc(n)}</b><span class="sub">Gross <b>${ils(a.gross)}</b> · Net <b class="blue">${ils(a.gross-a.tax)}</b></span></div>
+   <div class="track h12"><div class="fill light" style="width:${a.gross/max*100}%"></div></div>
+   <div class="track h12"><div class="fill grad" style="width:${(a.gross-a.tax)/max*100}%"></div></div></div>`).join("")
+   :'<p class="sub">No accounts yet — add a statement above.</p>';
+  const empty='<p class="sub">Add a statement to see this chart.</p>';
+  document.getElementById("types").innerHTML=holdings.length?typesHTML():empty;
+  document.getElementById("country-delta").innerHTML=holdings.length?(countryView==="weights"?compareHTML("country"):deltaHTML()):empty;
+  document.getElementById("t-delta").textContent=(countryView==="weights"?"Country weights vs ":"Country overweight / underweight vs ")+shortName();
+  document.getElementById("cap").innerHTML=holdings.length?compareHTML("cap"):empty;
+  document.getElementById("sector").innerHTML=holdings.length?compareHTML("sector"):empty;
+  const sd=document.getElementById("stockdist-card");if(sd){sd.classList.toggle("on",!!holdings.length);document.getElementById("stockdist").innerHTML=stockDistHTML();}
+  renderHoldings(document.querySelector(".search").value);
+}
+/* ---- statement parsers (mirror packages/core) ---- */
+function parseCSV(text){
+  text=text.replace(/^\ufeff/,"");
+  const first=text.split(/\r?\n/).find(l=>l.trim())||"";
+  const delim=["\t",";",","].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+  const rows=[];let row=[],cell="",quoted=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else quoted=false;}else cell+=c;}
+    else if(c==='"')quoted=true;
+    else if(c===delim){row.push(cell);cell="";}
+    else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell="";}
+    else if(c!=="\r")cell+=c;}
+  if(cell||row.length){row.push(cell);rows.push(row);}
+  const known=new Set(["symbol","endingcash","currencyprimary","currency","markprice","quantity","description","track","balance","grantid","securityid","netamount","grossamount","paydate","exdate"]);
+  const out=[];let head=null;
+  for(const raw of rows){const cells=raw.map(c=>c.trim());
+    if(!cells.some(c=>c))continue;
+    if(!head||cells.filter(c=>known.has(c.toLowerCase())).length>=2){head=cells;continue;}
+    if(head)out.push(Object.fromEntries(head.map((h,i)=>[h,cells[i]||""])));}
+  return out;
+}
+const num=v=>{const n=parseFloat(String(v??"").replace(/,/g,"").replace(/[^\d.\-]/g,""));return isNaN(n)?0:n;};
+function pick(r,...names){const lower={};for(const k in r)lower[k.toLowerCase()]=r[k];
+  for(const n of names){if(r[n])return r[n];if(lower[n.toLowerCase()])return lower[n.toLowerCase()];}return "";}
+const H={name:"\u05e9\u05dd \u05e0\u05d9\u05d9\u05e8",qty:"\u05db\u05de\u05d5\u05ea",price:"\u05e9\u05e2\u05e8",
+ cur:"\u05de\u05d8\u05d1\u05e2",cost:"\u05e2\u05dc\u05d5\u05ea",secid:"\u05de\u05e1\u05e4\u05e8 \u05e0\u05d9\u05d9\u05e8",
+ track:"\u05de\u05e1\u05dc\u05d5\u05dc",balance:"\u05d9\u05ea\u05e8\u05d4",deposits:"\u05d4\u05e4\u05e7\u05d3\u05d5\u05ea",
+ value:"\u05e9\u05d5\u05d5\u05d9 \u05e0\u05d5\u05db\u05d7\u05d9",type:"\u05e1\u05d5\u05d2 \u05e0\u05d9\u05d9\u05e8",qtycur:"\u05db\u05de\u05d5\u05ea \u05e0\u05d5\u05db\u05d7\u05d9\u05ea",cashword:"\u05de\u05d6\u05d5\u05de\u05df",dollar:"\u05d3\u05d5\u05dc\u05e8",exempt:"\u05d6\u05db\u05d0\u05d5\u05ea \u05dc\u05e4\u05d8\u05d5\u05e8",yes:"\u05db\u05df",fund:"\u05e7\u05e8\u05df",etf:"\u05e1\u05dc"};
+const PARSERS={
+ ibkr(text){return parseCSV(text).filter(r=>pick(r,"Symbol")||pick(r,"EndingCash","EndingSettledCash")||pick(r,"NetAmount","GrossAmount")).map(r=>{
+   const divAmt=pick(r,"NetAmount")||pick(r,"GrossAmount");
+   if(divAmt&&pick(r,"PayDate","ExDate"))return {source:"IBKR",
+     name:"Dividends receivable"+(pick(r,"Symbol")?" ("+pick(r,"Symbol")+")":""),ticker:null,asset:"cash",
+     qty:1,price:num(divAmt),cost:num(divAmt),exempt:true,
+     currency:(pick(r,"CurrencyPrimary","Currency")||"USD").toUpperCase()};
+   const cashAmt=pick(r,"EndingCash","EndingSettledCash");
+   const cur=(pick(r,"CurrencyPrimary","Currency")||"USD").toUpperCase();
+   if(cashAmt&&!pick(r,"Symbol")){
+     if(["BASE_SUMMARY","TOTAL","BASE"].includes(cur)||Math.abs(+cashAmt)<0.5)return null;
+     return {source:"IBKR",name:cur,ticker:null,asset:"cash",
+     qty:1,price:num(cashAmt),cost:num(cashAmt),exempt:true,currency:cur};}
+   const qty=num(pick(r,"Quantity","Position")),costPer=pick(r,"CostBasisPrice","AvgCost");
+   let price=num(pick(r,"MarkPrice","ClosePrice","Price"));
+   if(!price&&qty)price=num(pick(r,"PositionValue"))/qty;
+   const costTotal=pick(r,"CostBasisMoney");
+   const CC={US:"United States",IL:"Israel",GB:"United Kingdom",DE:"Germany",FR:"France",CH:"Switzerland",JP:"Japan",CA:"Canada",AU:"Australia",NL:"Netherlands",IE:"Ireland"};
+   const name=pick(r,"Description","Name")||pick(r,"Symbol");
+   return {source:"IBKR",name,ticker:pick(r,"Symbol"),isin:pick(r,"ISIN")||null,
+     exchange:pick(r,"ListingExchange","Exchange")||null,
+     asset:((pick(r,"SubCategory")||"").toUpperCase()==="ETF"||/ETF|UCITS|ISHARES|VANGUARD|INVESCO|SPDR/i.test(name))?"etf":"stock",
+     country:CC[(pick(r,"IssuerCountryCode")||"").toUpperCase()]||null,
+     sector:({AMZN:"Consumer Discretionary",MSFT:"Technology",NVDA:"Technology",META:"Telecommunications",AAPL:"Technology",GOOGL:"Telecommunications",GOOG:"Telecommunications"})[pick(r,"Symbol")]||null,
+     cap:"Large",
+     qty,price,
+     cost:costPer?qty*num(costPer):(costTotal?num(costTotal):null),currency:(pick(r,"CurrencyPrimary","Currency")||"USD").toUpperCase()};}).filter(Boolean);},
+ psagot(text){return parseCSV(text).filter(r=>pick(r,H.name,"Name","Security","Position")).map(r=>{
+   const name=pick(r,H.name,"Name","Security","Position"),qty=num(pick(r,H.qty,"Quantity"));
+   let price=num(pick(r,H.price,"Price","Last Rate","Last Price"));const curRaw=pick(r,H.cur,"Currency");
+   const totalVal=num(pick(r,"Total Value","Value"));const pl=num(pick(r,"Total P/L","P/L"));
+   const agorot=curRaw.includes("\u05d0\u05d2")||/ILA/i.test(curRaw)||(qty>0&&totalVal>0&&Math.abs(price*qty/100-totalVal)<Math.abs(price*qty-totalVal));
+   if(agorot)price/=100;
+   if(!price&&qty&&totalVal)price=totalVal/qty;
+   const cost=pick(r,H.cost,"Cost");
+   return {source:"Psagot",name,tase:pick(r,H.secid,"SecurityID","ID")||null,exchange:"TASE",
+     asset:/cash|\u05de\u05d6\u05d5\u05de\u05df/i.test(name)?"cash":(name.includes(H.fund)||name.includes(H.etf)||/ETF|UCITS|Liquidity/i.test(name))?"etf":"stock",
+     qty,price,cost:cost?qty*num(cost)/(agorot?100:1):(totalVal?totalVal-pl:null),
+     currency:/USD|\$/.test(curRaw)?"USD":"ILS"};});},
+ ibi(text){const rows=parseCSV(text);
+   if(rows.some(r=>pick(r,H.name)&&pick(r,H.value)))return rows.filter(r=>pick(r,H.name)).map(r=>{
+     const raw=pick(r,H.name),type=pick(r,H.type),qty=num(pick(r,H.qtycur,H.qty)),val=num(pick(r,H.value)),cost=num(pick(r,H.cost));
+     if(type.includes(H.cashword)){const cur=raw.includes(H.dollar)?"USD":"ILS";return {source:"IBI Keren Hishtalmut",name:cur,ticker:null,asset:"cash",qty:1,price:qty,cost:qty,exempt:true,currency:cur};}
+     let name=raw.replace(/[\u0590-\u05ff\u200e\u200f]/g," ").replace(/\s+/g," ").trim();
+     let ticker=(name.match(/\(([A-Z]{1,6})\)/)||[])[1]||(name.match(/^([A-Z]{2,6})\b/)||[])[1]||null;
+     let exchange=ticker?"NASDAQ":null;
+     if(/MSCI AC/i.test(name)){name="iShares MSCI ACWI UCITS ETF";ticker="SSAC";exchange="LSE";}
+     else if(/MSCIEM/i.test(name)){name="Invesco MSCI Emerging Markets UCITS ETF";ticker="MXFS";exchange="LSE";}
+     else if(/WORLD/i.test(name)){name="Invesco MSCI World UCITS ETF";ticker="MXWO";exchange="LSE";}
+     name=name.replace(/\s+US$/,"").replace(/\([A-Z]+\)/,"").trim()||ticker||raw;
+     const etf=["IBIT","IVOV","SMH","QQQM","VT","VUAA","VHVE","USSC","SSAC","MXFS","MXWO"].includes(ticker)||/ETF|MSCI/i.test(name);
+     return {source:"IBI Keren Hishtalmut",name,ticker,exchange,tase:pick(r,H.secid)||null,asset:etf?"etf":"stock",
+       qty,price:qty?val/qty:val,cost:cost||null,currency:"ILS",exempt:true};}).filter(h=>h.qty||h.price);
+   return rows.filter(r=>pick(r,H.track,"Track")).map(r=>{
+   const track=pick(r,H.track,"Track"),dep=pick(r,H.deposits,"Deposits");
+   const ex=String(pick(r,H.exempt,"TaxExempt")).trim().toLowerCase();
+   return {source:"IBI Keren Hishtalmut",name:"Keren Hishtalmut — "+track,track,
+     asset:"fund_track",qty:1,price:num(pick(r,H.balance,"Balance")),
+     cost:dep?num(dep):null,currency:"ILS",exempt:[H.yes,"yes","true","1"].includes(ex)};});},
+ esop(text){const spot=num(document.getElementById("spot").value)||500;
+   return parseCSV(text).filter(r=>pick(r,"GrantID","Grant ID")).map(r=>{
+   const total=num(pick(r,"UnitsTotal","TotalUnits","Units"));
+   const vested=Math.min(num(pick(r,"UnitsVested","Vested","VestedUnits")),total);
+   const strike=num(pick(r,"StrikePrice","Strike"));
+   const trackRaw=String(pick(r,"Track","Section102Track")||"102_capital_gains").toLowerCase();
+   const tk=(pick(r,"Ticker","Symbol")||"META").toUpperCase();
+   return {source:"ESOP",name:tk==="META"?"Meta Platforms":tk,ticker:tk,asset:"stock",exchange:"NASDAQ",country:"United States",sector:"Telecommunications",cap:"Large",qty:vested,
+     price:Math.max(0,spot-strike),cost:vested*strike,
+     currency:(pick(r,"Currency")||"USD").toUpperCase(),
+     grant:{strike,spot,grantPrice:num(pick(r,"GrantDatePrice"))||null,
+       track:trackRaw.includes("ordinary")?"102_ordinary":trackRaw.includes("3i")?"3i":"102_capital_gains"}};});},
+};
+const LABELS={ibkr:"IBKR",psagot:"Psagot",ibi:"IBI Keren Hishtalmut",esop:"ESOP"};
+const HELP={"ibkr": "How to get it: IBKR Client Portal → Performance &amp; Reports (top menu) → Flex Queries tab → in the Activity Flex Query panel click + (top right) → name it (e.g. Portfolio Portal) → Sections: Open Positions (Summary) + Cash Report (Currency, Ending Cash) + Open Dividend Accruals (Symbol, Ex Date, Pay Date, Gross Amount, Net Amount, Currency) → tick exactly these fields: Currency, Sub Category, Symbol, Description, ISIN, Listing Exchange, Issuer Country Code, Quantity, Mark Price, Position Value, Cost Basis Price, Cost Basis Money → Save → Delivery Configuration: Format CSV (change from XML), Period Last Business Day, Models leave Optional; General Configuration leave defaults (all No) → Continue → Create → back in the list click the Run arrow → choose the latest period → Run → save the CSV and drag it here. Next time just Run the same query. (Path verified 2026-12-27.)", "psagot": "How to get it: sign in to Psagot Trade → Portfolio → scroll to the Online Positions table → press the small XLS icon at the top-right of the table header (next to Total Value). Save the XLSX file and drag it here as-is — no conversion needed.", "ibi": "How to get it: IBI Spark (Keren Hishtalmut IRA) \u2192 open the account portfolio/holdings screen \u2192 export to Excel and drag it here as-is. Managed fund instead: IBI personal area \u2192 Keren Hishtalmut \u2192 Reports / balance by track \u2192 download Excel/CSV, or copy tracks into a CSV: Track, Balance, Deposits, TaxExempt.", "esop": "How to get it: sign in at esop-portal.xnes.co.il (ID + phone + one-time code) → Grant details → download/export the grants table if offered. Otherwise copy it into a CSV with columns: GrantID, GrantDate, UnitsTotal, UnitsVested, StrikePrice, GrantDatePrice, Ticker — and set the employer spot price."};
+function brokerChanged(){const b=document.getElementById("broker").value;
+  document.getElementById("spot-wrap").style.display=b==="esop"?"":"none";
+  document.getElementById("broker-help").textContent=HELP[b];}
+async function xlsxToCSV(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);
+  let eocd=-1;for(let i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error("not a valid XLSX file");
+  const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const files={};
+  for(let n=0;n<count;n++){const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),
+    nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),
+    lho=dv.getUint32(off+42,true);
+    const name=new TextDecoder().decode(u8.slice(off+46,off+46+nlen));
+    const lnlen=dv.getUint16(lho+26,true),lelen=dv.getUint16(lho+28,true);
+    const start=lho+30+lnlen+lelen;files[name]={method,data:u8.slice(start,start+csize)};
+    off+=46+nlen+elen+clen;}
+  async function text(name){const f=files[name];if(!f)return "";
+    if(f.method===0)return new TextDecoder().decode(f.data);
+    const stream=new Blob([f.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return await new Response(stream).text();}
+  const unesc=s=>s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&");
+  const shared=[];const ss=await text("xl/sharedStrings.xml");
+  for(const m of ss.matchAll(/<si>([\s\S]*?)<\/si>/g))
+    shared.push(unesc([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>x[1]).join("")));
+  const sheetName=Object.keys(files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];
+  const sheet=await text(sheetName);const rows=[];
+  for(const rm of sheet.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)){const cells=[];
+    for(const cm of rm[1].matchAll(/<c\s+([^>]*)>([\s\S]*?)<\/c>/g)){
+      const attrs=cm[1],inner=cm[2];
+      const ref=(attrs.match(/r="([A-Z]+)\d+"/)||[])[1]||"A";
+      let col=0;for(const ch of ref)col=col*26+(ch.charCodeAt(0)-64);col--;
+      const t=(attrs.match(/t="(\w+)"/)||[])[1];
+      let v=(inner.match(/<v>([\s\S]*?)<\/v>/)||[])[1]??"";
+      if(t==="s")v=shared[parseInt(v)]??"";
+      else if(t==="inlineStr")v=unesc([...inner.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>x[1]).join(""));
+      else v=unesc(v);
+      cells[col]=v;}
+    rows.push(cells.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(","));}
+  return rows.join("\n");}
+function detectBroker(text){
+  const head=text.slice(0,4000);
+  if(/GrantID|UnitsVested|UnitsTotal/i.test(head))return "esop";
+  if(/Symbol/.test(head)&&/MarkPrice|CostBasisPrice|CurrencyPrimary/.test(head))return "ibkr";
+  if(new RegExp(H.track+"|Track").test(head)&&new RegExp(H.balance+"|Balance|TaxExempt").test(head))return "ibi";
+  if(head.includes(H.value)&&head.includes(H.secid))return "ibi";
+  if(new RegExp(H.name+"|SecurityID|Online Positions|Last Rate|Total Value").test(head))return "psagot";
+  return null;
+}
+let confirmResolve=null;
+function askReplace(broker,fileName){render();const n=allHoldings.filter(h=>h.source===LABELS[broker]).length;return new Promise(res=>{confirmResolve=res;document.getElementById("confirm-body").textContent="You already imported a "+LABELS[broker]+" submission ("+n+" holdings, shown below). Importing "+fileName+" will replace it. Do you really want to do it?";document.getElementById("confirm-modal").classList.add("on");});}
+function resolveConfirm(v){document.getElementById("confirm-modal").classList.remove("on");if(confirmResolve)confirmResolve(v);confirmResolve=null;}
+async function importFile(file,forcedBroker){
+  let text;const buf=await file.arrayBuffer();const head=new Uint8Array(buf.slice(0,2));if(head[0]===0x50&&head[1]===0x4b)text=await xlsxToCSV(buf);else text=new TextDecoder().decode(buf);
+  const broker=forcedBroker||detectBroker(text)||document.getElementById("broker").value;
+  const parsed=PARSERS[broker](text);
+  if(!parsed.length)throw new Error(file.name+": no holdings parsed — check the export format/headers.");
+  if(allHoldings.some(h=>h.source===LABELS[broker])&&!(await askReplace(broker,file.name)))return "Kept existing "+LABELS[broker]+" submission — "+file.name+" not imported.";
+  submissions[broker]={fileName:file.name,text};
+  allHoldings=allHoldings.filter(h=>h.source!==LABELS[broker]).concat(parsed);hiddenBrokers.delete(LABELS[broker]);parsed.filter(h=>h.asset==="etf"||h.asset==="fund_track").forEach(fetchOfficialDesc);
+  document.getElementById("broker").value=broker; brokerChanged();render();
+  if(broker!=="esop"&&broker!=="ibkr")setTimeout(()=>showCashPrompt(broker),50);
+  return `Imported ${parsed.length} holdings from ${LABELS[broker]} (${file.name}).`;
+}
+
+let liveNote="";
+async function refreshLiveData(){
+  // Real-time data on every submission: live FX (ECB/Frankfurter) + live META price.
+  // Only tickers/currency codes go out — never holdings or amounts.
+  const notes=[];const timeout=ms=>new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms));
+  const jobs=[];
+  jobs.push((async()=>{try{
+    const r=await Promise.race([fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS,EUR,GBP"),timeout(6000)]);
+    const d=await r.json();FX.USD=d.rates.ILS;FX.EUR=d.rates.ILS/d.rates.EUR;FX.GBP=d.rates.ILS/d.rates.GBP;
+    if(displayCurrency!=="ILS"&&!rateManual)document.getElementById("rate").value=FX[displayCurrency].toFixed(4);
+    notes.push("USD/ILS "+FX.USD.toFixed(4)+" ("+d.date+")");
+  }catch(e){notes.push("FX live fetch failed, using last known");}})());
+  jobs.push((async()=>{
+    const sources=[
+      async()=>{const r=await fetch("https://stooq.com/q/l/?s=meta.us&f=sd2t2ohlcv&h&e=csv");const t=await r.text();const row=t.trim().split("\n")[1].split(",");return parseFloat(row[6]);},
+      async()=>{const r=await fetch("https://api.nasdaq.com/api/quote/META/info?assetclass=stocks",{headers:{Accept:"application/json"}});const d=await r.json();return parseFloat(String(d.data.primaryData.lastSalePrice).replace(/[$,]/g,""));},
+      async()=>{const r=await fetch("https://query1.finance.yahoo.com/v8/finance/chart/META?range=1d&interval=1m");const d=await r.json();return d.chart.result[0].meta.regularMarketPrice;}
+    ];
+    for(const src of sources){try{const v=await Promise.race([src(),timeout(6000)]);
+      if(v>0){document.getElementById("spot").value=v.toFixed(2);notes.push("META $"+v.toFixed(2)+" live");return;}}catch(e){}}
+    notes.push("META live price unavailable, using the field value");
+  })());
+  await Promise.all(jobs);liveNote=notes.join(" · ");
+}
+async function importFiles(files,forcedBroker){
+  await refreshLiveData();
+  const msg=document.getElementById("msg"),notes=[];
+  for(const file of files){
+    try{notes.push(await importFile(file,forcedBroker));}
+    catch(e){notes.push("Failed: "+e.message);}
+  }
+  render();
+  msg.style.color=notes.some(n=>n.startsWith("Failed"))?"#991b1b":"#166534";
+  msg.textContent=notes.join(" ")+(liveNote?" Live data: "+liveNote+".":"")+" Computed locally, not stored.";
+}
+let cashPromptBroker=null;function cashRowHTML(cur){return `<div class="cash-row" style="display:flex;gap:8px;margin-top:10px"><input class="cash-amt" type="number" placeholder="Amount" style="flex:1;padding:9px 11px;border:1px solid #dbe3ef;border-radius:10px"><select class="cash-cur">${["ILS","USD","EUR","GBP"].map(c=>`<option${c===cur?" selected":""}>${c}</option>`).join("")}</select><button title="Remove" style="margin-top:0;background:#fee2e2;color:#991b1b;padding:9px 12px" onclick="this.parentNode.remove()">🗑</button></div>`;}
+function addCashRow(){document.getElementById("cash-rows").insertAdjacentHTML("beforeend",cashRowHTML("USD"));}
+let cashQueue=[];
+function showCashPrompt(broker){if(cashPromptBroker){cashQueue.push(broker);return;}cashPromptBroker=broker;
+  const existing=allHoldings.filter(h=>h.source===LABELS[broker]&&h.asset==="cash"&&!h.name.startsWith("Dividends"));
+  document.getElementById("cash-modal-body").textContent="Is there cash to add for "+LABELS[broker]+"? "+
+    (existing.length?("Already imported from the file: "+existing.map(h=>h.currency+" "+Math.round(h.price).toLocaleString("en-US")).join(", ")+". Add any other currency, or replace a balance: "):"The file has no cash balance. Enter the cash shown in your account: ")+
+    "one row per currency, or Skip.";
+  document.getElementById("cash-rows").innerHTML=cashRowHTML(broker==="ibkr"?"USD":"ILS");
+  document.getElementById("cash-modal").classList.add("on");}
+function closeCashPrompt(){document.getElementById("cash-modal").classList.remove("on");cashPromptBroker=null;if(cashQueue.length)setTimeout(()=>showCashPrompt(cashQueue.shift()),50);}
+function submitCashPrompt(){if(!cashPromptBroker){closeCashPrompt();return;}const src=LABELS[cashPromptBroker];document.querySelectorAll(".cash-row").forEach(row=>{const amt=parseFloat(row.querySelector(".cash-amt").value);if(!amt)return;const cur=row.querySelector(".cash-cur").value;allHoldings=allHoldings.filter(h=>!(h.source===src&&h.asset==="cash"&&h.name===cur));allHoldings.push({source:src,name:cur,asset:"cash",qty:1,price:amt,cost:amt,exempt:true,currency:cur});});closeCashPrompt();render();}
+function addManualCash(){const amt=parseFloat(document.getElementById("manual-cash").value);if(!amt)return;const cur=document.getElementById("manual-cur").value;const src=LABELS[document.getElementById("broker").value];allHoldings=allHoldings.filter(h=>!(h.source===src&&h.asset==="cash"&&h.name===cur));allHoldings.push({source:src,name:cur,asset:"cash",qty:1,price:amt,cost:amt,exempt:true,currency:cur});render();document.getElementById("msg").textContent="Added "+cur+" cash to "+src+".";}
+async function picked(input){
+  if(input.files.length)await importFiles([...input.files],document.getElementById("broker").value);
+  input.value="";
+}
+const dz=document.getElementById("dropzone");
+["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("dragging");}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("dragging");}));
+dz.addEventListener("drop",e=>importFiles([...e.dataTransfer.files]));
+["dragover","drop"].forEach(ev=>window.addEventListener(ev,e=>e.preventDefault()));
+
+function shortName(){return benchmark==="VT"?"VT":BENCHMARKS[benchmark].name;}
+
+const REF_MATCH={"Invesco FTSE All-World UCITS ETF":"FWRA","Invesco S&P 500 UCITS ETF":"SPXS","Invesco MSCI World UCITS ETF":"MXWO","Invesco MSCI Emerging Markets UCITS ETF":"MXFS","iShares Core MSCI Europe UCITS ETF":"SMEA","SPDR MSCI USA Small Cap Value (USSC)":"USSC","SPDR MSCI Europe Small Cap Value (ZPRX)":"ZPRX","Vanguard S&P Mid-Cap 400 Value (IVOV)":"IVOV","SPDR Gold Shares (GLD)":"GLD","Harel Tel-Gov General (Israel gov bonds)":"HAREL","Kesem Tel-Gov Shekel 0-2 (short gov bonds)":"KESEM02","Kesem S&P SmallCap 600 ETF":"KESEM600","IBI SOL US REIT":"REIT","IBI Tel-Gov Shekel 5+ (long gov bonds)":"IBI5","Kesem Tel-Gov CPI-linked (gov bonds)":"KESEMCPI","Kesem BB Agriculture":"AGRI","IBI Tel-Gov Makam (cash / T-bills)":"MAKAM"};
+function highlightRef(){const b2=document.getElementById("benchmark2");if(b2)b2.value=benchmark;const keys=new Set((BENCHMARKS[benchmark].contents||[]).map(c=>REF_MATCH[c.label]).filter(Boolean));
+document.querySelectorAll("#reftable-section tr[data-ref]").forEach(tr=>{const on=keys.has(tr.dataset.ref);tr.style.background=on?"#dcfce7":"";tr.style.fontWeight=on?"800":"";});}
+function toggleRef(open){const p=document.getElementById("refpop");const show=open===undefined?p.style.display!=="block":open;p.style.display=show?"block":"none";if(show)highlightRef();}
+if(document.addEventListener)document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleRef(false);});
+
+function filterRef(){const t=new Set([...document.querySelectorAll(".f-typebox:checked")].map(x=>x.value)),c=document.getElementById("f-cap").value,r=document.getElementById("f-region").value,f=document.getElementById("f-focus").value;let n=0;
+const benchKeys=new Set((BENCHMARKS[benchmark].contents||[]).map(x=>REF_MATCH[x.label]).filter(Boolean));
+document.querySelectorAll("#reftable-section tr[data-ref]").forEach(tr=>{const capOk=!c||tr.dataset.cap===c||tr.dataset.cap.split(" / ").includes(c);
+const show=t.has(tr.dataset.type)&&(benchKeys.has(tr.dataset.ref)||(capOk&&(!r||tr.dataset.region===r)&&(!f||tr.dataset.focus===f)));tr.style.display=show?"":"none";if(show)n++;});
+document.querySelectorAll("#reftable-section tr.refgroup").forEach(g=>{let el=g.nextElementSibling,any=false;while(el&&!el.classList.contains("refgroup")){if(el.style.display!=="none")any=true;el=el.nextElementSibling;}g.style.display=any?"":"none";});
+const fc=document.getElementById("f-count");if(fc)fc.textContent=n+" shown";}
+function clearRefFilters(){document.querySelectorAll(".f-typebox").forEach(x=>x.checked=true);["f-cap","f-region","f-focus"].forEach(id=>document.getElementById(id).value="");filterRef();}
+function benchmark2Changed(){document.getElementById("benchmark").value=document.getElementById("benchmark2").value;benchmarkChanged();
+const keys=new Set((BENCHMARKS[benchmark].contents||[]).map(x=>REF_MATCH[x.label]).filter(Boolean));
+const need=new Set();document.querySelectorAll("#reftable-section tr[data-ref]").forEach(tr=>{if(keys.has(tr.dataset.ref))need.add(tr.dataset.type);});
+document.querySelectorAll(".f-typebox").forEach(x=>{if(need.has(x.value))x.checked=true;});filterRef();}
+function benchmarkChanged(){highlightRef();
+  benchmark=document.getElementById("benchmark").value;
+  const b=BENCHMARKS[benchmark];
+  const meta=[b.horizon,b.creator?"by "+b.creator:null,b.source].filter(Boolean).join(" · ");
+  document.getElementById("bench-info").innerHTML=
+    `<div style="font-weight:800;font-size:17px">${esc(b.name)}</div>
+     <div style="color:#93c5fd;font-size:12px;margin:2px 0 8px">${esc(meta)}</div>
+     <div>${b.contents.map(c=>`<span class="chip"><b>${c.weight}%</b> ${esc(c.label)}</span>`).join("")}</div>`;
+  document.getElementById("t-types").textContent="Investment type distribution vs "+shortName();
+  
+  document.getElementById("t-delta").textContent="Country overweight / underweight vs "+shortName();
+  document.getElementById("t-cap").textContent="Market-cap distribution vs "+shortName();
+  document.getElementById("t-sector").textContent="Sector distribution vs "+shortName();
+  document.querySelectorAll(".bench-src").forEach(el=>el.textContent=b.source);
+  render();
+}
+(function initBenchmarks(){
+  const sel=document.getElementById("benchmark");
+  sel.innerHTML='<option value="VT" selected>VT</option><optgroup label="Zeke Stories gallery">'+
+    Object.entries(BENCHMARKS).filter(([id])=>id!=="VT")
+      .map(([id,b])=>`<option value="${id}">${esc(b.name)}</option>`).join("")+"</optgroup>";
+})();
+
+async function fetchRate(code){
+  // ECB reference rates via Frankfurter (free, no key). Returns ILS per 1 unit.
+  const r=await fetch(`https://api.frankfurter.dev/v1/latest?base=${code}&symbols=ILS`);
+  if(!r.ok)throw new Error("rate fetch failed");
+  const d=await r.json();
+  return {rate:d.rates.ILS,date:d.date};
+}
+function setCurrency(code){document.getElementById('currency').value=code;document.querySelectorAll('#currency-btns button').forEach(b=>b.classList.toggle('on',b.dataset.cur===code));currencyChanged();}
+async function currencyChanged(){
+  displayCurrency=document.getElementById("currency").value;
+  rateManual=false;
+  updateMoney();
+  const wrap=document.getElementById("rate-wrap"),src=document.getElementById("rate-src");
+  if(displayCurrency==="ILS"){FX.ILS=1;wrap.style.display="none";src.textContent="Showing ₪ ILS";render();updateMoney();return;}
+  wrap.style.display="inline-flex";
+  document.getElementById("rate-label").textContent="1 "+SYMBOLS[displayCurrency]+" = ₪";
+  document.getElementById("rate").value=FX[displayCurrency];
+  src.textContent="fetching live rate…";
+  render();
+  try{
+    const {rate,date}=await fetchRate(displayCurrency);
+    if(rateManual||document.getElementById("currency").value!==displayCurrency)return;
+    FX[displayCurrency]=rate;
+    document.getElementById("rate").value=rate;
+    src.textContent=`ECB via Frankfurter, ${date} · edit to override`;
+    render();
+  }catch(e){src.textContent="live rate unavailable — using last known, edit manually";}
+}
+function rateChanged(){
+  if(displayCurrency==="ILS")return;
+  const v=parseFloat(document.getElementById("rate").value);
+  if(v>0){rateManual=true;FX[displayCurrency]=v;
+    document.getElementById("rate-src").textContent="manual rate";
+    updateMoney();render();}
+}
+brokerChanged();
+benchmarkChanged();
+const _cur=document.getElementById("currency");if(_cur&&_cur.addEventListener){_cur.addEventListener("change",currencyChanged);_cur.addEventListener("input",currencyChanged);}
+const _rate=document.getElementById("rate");if(_rate&&_rate.addEventListener){_rate.addEventListener("input",rateChanged);_rate.addEventListener("change",rateChanged);}
+currencyChanged();
+let _lastCur=document.getElementById("currency").value,_lastBench=document.getElementById("benchmark").value,_lastBroker=document.getElementById("broker").value,_lastRate=document.getElementById("rate").value;
+if(window.document)setInterval(()=>{const c=document.getElementById("currency").value;if(c!==_lastCur){_lastCur=c;currencyChanged();}const b=document.getElementById("benchmark").value;if(b!==_lastBench){_lastBench=b;benchmarkChanged();}const br=document.getElementById("broker").value;if(br!==_lastBroker){_lastBroker=br;brokerChanged();}const r=document.getElementById("rate").value;if(r!==_lastRate){_lastRate=r;rateChanged();}},250);
+renderHoldings();
+</script><div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeDesc()"><div class="modal"><h3 id="modal-title"></h3><p id="modal-body"></p><button onclick="closeDesc()">Close</button></div></div><div class="pop" id="pop"><b id="pop-title"></b><span id="pop-body"></span></div><div class="modal-bg" id="cash-modal"><div class="modal"><h3>Cash balance</h3><p id="cash-modal-body"></p><div id="cash-rows"></div><button style="background:#e8eef7;color:#334155" onclick="addCashRow()">＋ Another currency</button><div style="display:flex;gap:8px"><button onclick="submitCashPrompt()">Add cash</button><button style="background:#e8eef7;color:#334155" onclick="closeCashPrompt()">Skip</button></div></div></div><div class="modal-bg" id="confirm-modal"><div class="modal"><h3>Replace existing submission?</h3><p id="confirm-body"></p><div style="display:flex;gap:8px"><button onclick="resolveConfirm(true)">Yes, replace</button><button style="background:#e8eef7;color:#334155" onclick="resolveConfirm(false)">Cancel</button></div></div></div></body></html>
