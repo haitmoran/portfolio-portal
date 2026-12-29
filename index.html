@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- portal v2026-12-27-types -->
-<title>Portfolio Analytics — V8</title><style>
+<title>Portfolio Analytics — V9</title><style>
 *{box-sizing:border-box}body{margin:0;color:#0f172a;font-family:Inter,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(180deg,#eef2f9 0,#f8fafc 320px)}
 header{position:relative;background:linear-gradient(120deg,#0b1226,#12275e 55%,#1d4ed8);color:#fff}
 .hwrap{width:100%;box-sizing:border-box;padding:26px clamp(16px,3vw,48px) 64px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
@@ -15,7 +15,7 @@ h1{margin:0 0 8px;font-size:30px;letter-spacing:-.02em}
 main{width:100%;box-sizing:border-box;padding:24px clamp(16px,3vw,48px);display:grid;gap:18px}
 .card{background:#fff;border:1px solid #e6eaf2;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12)}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+@media(max-width:900px){#top-pair{grid-template-columns:1fr!important}}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}.subtitle{margin:3px 0 0;font-size:12px;color:#64748b}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -71,7 +71,9 @@ td{padding:10px 6px}tbody tr:nth-child(even){background:#f8fafc}
 <span id="rate-label">1 $ = ₪</span>
 <input id="rate" type="number" value="3.3028" step="0.0001" min="0" style="width:90px;padding:6px 8px;border-radius:999px;border:1px solid rgba(147,197,253,.5);background:rgba(255,255,255,.08);color:#fff;font-weight:700" oninput="rateChanged()">
 </span></span>
-<button type="button" onclick="toggleRef()" title="Browse and filter all funds in the Zeke Stories gallery portfolios" style="position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:60;border:0;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border-radius:999px;padding:12px 28px;cursor:pointer;font:inherit;font-weight:800;font-size:16px;box-shadow:0 10px 28px rgba(249,115,22,.5)">🔍 Browse gallery funds <span style="display:inline-block;margin-left:6px">▾</span></button>
+<button type="button" onclick="toggleRef()" title="Browse and filter all funds in the Zeke Stories gallery portfolios" style="position:fixed;left:calc(50% - 6px);transform:translateX(-100%);top:10px;z-index:60;border:0;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border-radius:999px;padding:12px 28px;cursor:pointer;font:inherit;font-weight:800;font-size:16px;box-shadow:0 10px 28px rgba(249,115,22,.5)">🔍 Browse gallery funds <span style="display:inline-block;margin-left:6px">▾</span></button>
+<button type="button" onclick="showRecommendations()" title="Recommend buys for free cash to get closer to the benchmark" style="position:fixed;left:calc(50% + 6px);top:10px;z-index:60;border:0;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;border-radius:999px;padding:12px 24px;cursor:pointer;font:inherit;font-weight:800;font-size:16px;box-shadow:0 10px 28px rgba(37,99,235,.45)">💡 Recommendations</button>
+<div id="recpop" onclick="if(event.target===this)this.style.display='none'" style="position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:80;display:none"><div style="background:#f8fafc;max-width:1000px;margin:60px auto;max-height:85vh;overflow:auto;border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.4)"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">Recommendations</h2><button type="button" onclick="document.getElementById('recpop').style.display='none'" style="border:0;background:#e2e8f0;border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:18px;font-weight:800">×</button></div><div id="recbody" style="margin-top:14px"></div></div></div>
 </div><div id="bench-info" style="margin-top:16px;width:420px;max-width:420px;overflow-wrap:break-word"><div style="font-weight:800;font-size:17px">VT — Vanguard Total World Stock ETF</div><div style="color:#93c5fd;font-size:12px;margin:2px 0 8px">by Vanguard · Vanguard fact sheet, Sep-Nov 2026</div><div><span class="chip"><b>100%</b> Vanguard Total World Stock ETF (VT)</span></div></div></div>
 <div class="kpis">
 <div><div class="kpi-k">Gross value</div><div class="kpi-v" id="kpi-gross">$0</div></div>
@@ -98,13 +100,13 @@ td{padding:10px 6px}tbody tr:nth-child(even){background:#f8fafc}
 
 <section class="cards" id="accounts"></section>
 
-<section class="cond card" id="grossnet-card"><div class="head"><div><h3>Gross vs estimated net by account</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" id="top-pair"><section class="cond card" id="grossnet-card"><div class="head"><div><h3>Gross vs estimated net by account</h3>
 <p class="subtitle">After estimated tax</p></div></div>
 <div id="grossnet" style="margin-top:16px"><p class="sub">No accounts yet — add a statement above.</p></div><small>Light = gross · Blue = net</small></section>
 
 <section class="cond card" id="types-card"><div class="head"><div><h3 id="t-types">Investment type distribution vs VT</h3>
 <p class="subtitle">% of whole portfolio</p></div></div>
-<div id="types" style="margin-top:16px"><p class="sub">Add a statement to see this chart.</p></div></section>
+<div id="types" style="margin-top:16px"><p class="sub">Add a statement to see this chart.</p></div></section></div>
 
 <h2 class="cond section-title" id="stocks-title">Stocks and ETFs</h2>
 <section class="cond card" id="etf-section"><div class="head"><div><h3>ETFs &amp; funds</h3><div class="sub" id="etf-yield"></div></div>
@@ -119,7 +121,7 @@ td{padding:10px 6px}tbody tr:nth-child(even){background:#f8fafc}
 </section>
 
 <div class="cond grid2" id="charts-grid">
-<section class="card"><div class="head"><div><h3 id="t-delta">Country overweight / underweight vs VT</h3><p class="subtitle bench-src">Vanguard fact sheet, Sep-Nov 2026</p></div><div class="toggle"><button id="view-delta" class="on" onclick="countryViewChanged('delta')">Overweight</button><button id="view-weights" onclick="countryViewChanged('weights')">Weights</button></div></div>
+<section class="card"><div class="head"><div><h3 id="t-delta">Country overweight / underweight vs VT</h3><p class="subtitle bench-src">Vanguard fact sheet, Sep-Nov 2026</p></div><div class="toggle"><button id="view-delta" class="on" onclick="countryViewChanged('delta')">Overweight</button><button id="view-weights" onclick="countryViewChanged('weights')">Weights</button><button id="view-regions" onclick="countryViewChanged('regions')">Regions</button></div></div>
 <div id="country-delta" style="margin-top:16px"><p class="sub">Add a statement to see this chart.</p></div></section>
 <section class="card"><div class="head"><div><h3 id="t-sector">Sector distribution vs VT</h3><p class="subtitle bench-src">Vanguard fact sheet, Sep-Nov 2026</p></div></div>
 <div id="sector" style="margin-top:16px"><p class="sub">Add a statement to see this chart.</p></div></section>
@@ -143,7 +145,7 @@ td{padding:10px 6px}tbody tr:nth-child(even){background:#f8fafc}
 <div class="sub" id="cash-total"></div></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Holding</th><th>Links</th><th>Source</th><th>Gross</th><th>Est. net</th><th>Exp. yield/yr</th><th>Analyst sentiment</th></tr></thead>
 <tbody id="cash-holdings"></tbody></table></div>
-<p class="note">Estimates only — not tax advice. Revision V8. 
+<p class="note">Estimates only — not tax advice. Revision V9. 
 Everything is computed locally in this tab.</p></section>
 <div id="refpop" onclick="if(event.target===this)toggleRef(false)" style="position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:70;display:none"><div id="refsheet" style="background:linear-gradient(180deg,#fff7ed,#f8fafc 180px);border:2px solid #f97316;border-top:0;transform:translateY(-105%);transition:transform .45s cubic-bezier(.22,1,.36,1);max-width:1500px;margin:0 auto;max-height:92vh;overflow:auto;border-radius:0 0 20px 20px;padding:18px 22px;box-shadow:0 24px 60px rgba(15,23,42,.4)"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">Gallery funds reference</h2><button type="button" onclick="toggleRef(false)" style="border:0;background:#e2e8f0;border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:18px;font-weight:800">×</button></div>
 <div class="reffilters">
@@ -257,7 +259,7 @@ function compareHTML(dim){
   const rows=compareRows(dim),max=Math.max(...rows.flatMap(r=>[r.p,r.b]),1);
   return `<div class="legend"><span><i class="sq bluebg"></i>Portfolio</span><span><i class="sq greybg"></i>${esc(shortName())}</span><span class="right">Δ vs ${esc(shortName())}</span></div>`+
    (()=>{let last=null,out="";for(const r of rows){const g=groupOf(r.bucket);
-     if(g!==last){out+=sectionHead(dim==="country"&&g==="Stocks"?"Countries":g);last=g;}
+     if(g!==last){if(!(g==="Stocks"&&dim!=="country"))out+=sectionHead(dim==="country"&&g==="Stocks"?"Countries":g);last=g;}
      const d=r.p-r.b,click=false;
      out+=`<div class="row${click?" clickable":""}"${click?' onclick="this.classList.toggle(\'open\')" title="Click to show/hide bars"':""}><div class="lbl"><span>${click?'<span class="chev">▸</span> ':""}<b>${esc(r.bucket)}</b>${dim==="country"?devTag(r.bucket):""} <span class="sub">${r.p.toFixed(1)}% vs ${r.b.toFixed(1)}%</span></span>
    <span class="pill ${d>=0?"pos":"neg"}">${d>=0?"+":""}${d.toFixed(1)}%</span></div>
@@ -278,8 +280,13 @@ function typesHTML(){
    <div class="track"><div class="fill grad" style="width:${r.p/max*100}%"></div></div>
    <div class="track h7"><div class="fill greybg" style="width:${r.b/max*100}%"></div></div></div>`}).join("");
 }
+
+const REGION_OF={"United States":"US","Canada":"North America (ex-US)","United Kingdom":"Europe","France":"Europe","Germany":"Europe","Switzerland":"Europe","Netherlands":"Europe","Spain":"Europe","Italy":"Europe","Sweden":"Europe","Denmark":"Europe","Norway":"Europe","Finland":"Europe","Belgium":"Europe","Austria":"Europe","Ireland":"Europe","Portugal":"Europe","Japan":"Japan","Australia":"Pacific","New Zealand":"Pacific","Singapore":"Pacific","Hong Kong":"Pacific","Israel":"Israel","China":"Emerging Asia","Taiwan":"Emerging Asia","Korea":"Emerging Asia","India":"Emerging Asia","Indonesia":"Emerging Asia","Thailand":"Emerging Asia","Malaysia":"Emerging Asia","Philippines":"Emerging Asia","Brazil":"Emerging ex-Asia","Saudi Arabia":"Emerging ex-Asia","South Africa":"Emerging ex-Asia","Mexico":"Emerging ex-Asia","Poland":"Emerging ex-Asia","Turkey":"Emerging ex-Asia","Chile":"Emerging ex-Asia","Colombia":"Emerging ex-Asia","Peru":"Emerging ex-Asia","Egypt":"Emerging ex-Asia","Qatar":"Emerging ex-Asia","Kuwait":"Emerging ex-Asia","UAE":"Emerging ex-Asia","Greece":"Emerging ex-Asia","Hungary":"Emerging ex-Asia","Czech Republic":"Emerging ex-Asia"};
+function regionsHTML(){const rows=compareRows("country");const agg={};for(const r of rows){const reg=REGION_OF[r.bucket]||"Other";agg[reg]=agg[reg]||{bucket:reg,p:0,b:0};agg[reg].p+=r.p;agg[reg].b+=r.b;}
+const list=Object.values(agg).sort((a,b)=>Math.max(b.p,b.b)-Math.max(a.p,a.b));const max=Math.max(...list.flatMap(r=>[r.p,r.b]),1);
+return `<div class="legend"><span><i class="sq bluebg"></i>Portfolio</span><span><i class="sq greybg"></i>${esc(shortName())}</span><span class="right">Δ vs ${esc(shortName())}</span></div>`+list.map(r=>{const d=r.p-r.b;return `<div class="row"><div class="lbl"><span><b>${esc(r.bucket)}</b> <span class="sub">${r.p.toFixed(1)}% vs ${r.b.toFixed(1)}%</span></span><span class="pill ${d>=0?"pos":"neg"}">${d>=0?"+":""}${d.toFixed(1)}%</span></div><div class="track"><div class="fill grad" style="width:${r.p/max*100}%"></div></div><div class="track h7"><div class="fill greybg" style="width:${r.b/max*100}%"></div></div></div>`;}).join("");}
 let countryView="delta";
-function countryViewChanged(v){countryView=v;document.getElementById("view-delta").classList.toggle("on",v==="delta");document.getElementById("view-weights").classList.toggle("on",v==="weights");render();}
+function countryViewChanged(v){countryView=v;["delta","weights","regions"].forEach(x=>{const e=document.getElementById("view-"+x);if(e)e.classList.toggle("on",v===x);});render();}
 function deltaHTML(){
   const rows=compareRows("country"),max=Math.max(...rows.map(r=>Math.abs(r.p-r.b)),1);
   let last=null,out="";
@@ -462,7 +469,8 @@ const DEVELOPED=new Set(["United States","Japan","United Kingdom","Canada","Swit
 const EMERGING=new Set(["China","Taiwan","Korea","India","Brazil","Saudi Arabia","South Africa","Mexico","Indonesia","Thailand","Malaysia","Philippines","Poland","Turkey","Chile","Colombia","Peru","Egypt","Qatar","Kuwait","UAE","Greece","Hungary","Czech Republic"]);
 function devEmSplit(d){const keep=Object.entries(d).filter(([k])=>!NON_STOCK.has(k));const t=keep.reduce((a,[,v])=>a+v,0)||1;let dev=0,em=0,oth=0;for(const[k,v]of keep){const p=v/t*100;if(DEVELOPED.has(k))dev+=p;else if(EMERGING.has(k))em+=p;else oth+=p;}return{Developed:dev,Emerging:em,Other:oth};}
 function pieSVG(parts,colors){let a=-Math.PI/2,out="";const cx=90,cy=90,r=80;for(const[k,p]of Object.entries(parts)){if(p<=0)continue;const a2=a+p/100*2*Math.PI;const x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);out+=p>=99.9?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${colors[k]}"/>`:`<path d="M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${p>50?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[k]}" stroke="#fff" stroke-width="2"/>`;a=a2;}return `<svg viewBox="0 0 180 180" width="180" height="180">${out}</svg>`;}
-function devEmHTML(){const mine=devEmSplit(distribution("country")),bench=devEmSplit(BENCHMARKS[benchmark].country);const rows=["Developed","Emerging","Other"].filter(k=>mine[k]>0.05||bench[k]>0.05).map(k=>{const d=mine[k]-bench[k];return `<div class="row"><div class="lbl"><span><b>${k}</b> <span class="sub">${mine[k].toFixed(1)}% vs ${bench[k].toFixed(1)}%</span></span><span class="${d>=0?"pos":"neg"}">${d>=0?"+":""}${d.toFixed(1)}%</span></div><div class="track"><div class="bar" style="width:${Math.min(100,mine[k])}%"></div><div class="bench" style="left:${Math.min(100,bench[k])}%"></div></div></div>`;}).join("");return rows+`<div class="legend"><span><span class="sw"></span>You</span><span><span class="sw benchsw"></span>${esc(shortName())}</span></div>`;}
+function devEmHTML(){const mine=devEmSplit(distribution("country")),bench=devEmSplit(BENCHMARKS[benchmark].country);const max=Math.max(...Object.values(mine),...Object.values(bench),1);
+return `<div class="legend"><span><i class="sq bluebg"></i>Portfolio</span><span><i class="sq greybg"></i>${esc(shortName())}</span><span class="right">Δ vs ${esc(shortName())}</span></div>`+["Developed","Emerging","Other"].filter(k=>mine[k]>0.05||bench[k]>0.05).map(k=>{const d=mine[k]-bench[k];return `<div class="row"><div class="lbl"><span><b>${k}</b> <span class="sub">${mine[k].toFixed(1)}% vs ${bench[k].toFixed(1)}%</span></span><span class="pill ${d>=0?"pos":"neg"}">${d>=0?"+":""}${d.toFixed(1)}%</span></div><div class="track"><div class="fill grad" style="width:${mine[k]/max*100}%"></div></div><div class="track h7"><div class="fill greybg" style="width:${bench[k]/max*100}%"></div></div></div>`;}).join("");}
 function benchmarkStockDist(){
   const b=BENCHMARKS[benchmark];const totals={};let stockWeight=0,others=0;
   for(const c of (b.contents||[])){
@@ -553,8 +561,8 @@ function render(){
    :'<p class="sub">No accounts yet — add a statement above.</p>';
   const empty='<p class="sub">Add a statement to see this chart.</p>';
   document.getElementById("types").innerHTML=holdings.length?typesHTML():empty;
-  document.getElementById("country-delta").innerHTML=holdings.length?(countryView==="weights"?compareHTML("country"):deltaHTML()):empty;
-  document.getElementById("t-delta").innerHTML=(countryView==="weights"?"Country weights vs ":"Country overweight / underweight vs ")+benchSpan();
+  document.getElementById("country-delta").innerHTML=holdings.length?(countryView==="weights"?compareHTML("country"):countryView==="regions"?regionsHTML():deltaHTML()):empty;
+  document.getElementById("t-delta").innerHTML=(countryView==="weights"?"Country weights vs ":countryView==="regions"?"Region weights vs ":"Country overweight / underweight vs ")+benchSpan();
   document.getElementById("cap").innerHTML=holdings.length?compareHTML("cap"):empty;
   document.getElementById("sector").innerHTML=holdings.length?compareHTML("sector"):empty;
   const de=document.getElementById("devem-card");if(de){de.classList.toggle("on",!!holdings.length);document.getElementById("devem").innerHTML=devEmHTML();}const sd=document.getElementById("stockdist-card");if(sd){sd.classList.toggle("on",!!holdings.length);document.getElementById("stockdist").innerHTML=stockDistHTML();}
@@ -789,6 +797,91 @@ function shortName(){return benchmark==="VT"?"VT":BENCHMARKS[benchmark].name;}
 const REF_MATCH={"Invesco FTSE All-World UCITS ETF":"FWRA","Invesco S&P 500 UCITS ETF":"SPXS","Invesco MSCI World UCITS ETF":"MXWO","Invesco MSCI Emerging Markets UCITS ETF":"MXFS","iShares Core MSCI Europe UCITS ETF":"SMEA","SPDR MSCI USA Small Cap Value (USSC)":"USSC","SPDR MSCI Europe Small Cap Value (ZPRX)":"ZPRX","Vanguard S&P Mid-Cap 400 Value (IVOV)":"IVOV","SPDR Gold Shares (GLD)":"GLD","Harel Tel-Gov General (Israel gov bonds)":"HAREL","Kesem Tel-Gov Shekel 0-2 (short gov bonds)":"KESEM02","Kesem S&P SmallCap 600 ETF":"KESEM600","IBI SOL US REIT":"REIT","IBI Tel-Gov Shekel 5+ (long gov bonds)":"IBI5","Kesem Tel-Gov CPI-linked (gov bonds)":"KESEMCPI","Kesem BB Agriculture":"AGRI","IBI Tel-Gov Makam (cash / T-bills)":"MAKAM"};
 function highlightRef(){const b2=document.getElementById("benchmark2");if(b2)b2.value=benchmark;const keys=new Set((BENCHMARKS[benchmark].contents||[]).map(c=>REF_MATCH[c.label]).filter(Boolean));
 document.querySelectorAll("#reftable-section tr[data-ref]").forEach(tr=>{const on=keys.has(tr.dataset.ref);tr.style.background=on?"#dcfce7":"";tr.style.fontWeight=on?"800":"";});}
+
+function showRecommendations(){
+ const pop=document.getElementById("recpop"),body=document.getElementById("recbody");pop.style.display="block";
+ body.innerHTML="<p class=\"sub\">Analyzing all portfolio metrics vs "+esc(shortName())+"…</p>";
+ setTimeout(()=>{try{body.innerHTML=computeRecommendations();}catch(e){body.innerHTML="<p class=\"sub\">Could not compute: "+esc(e.message)+"</p>";}},30);
+}
+function computeRecommendations(){
+ const cashBy={};let total=0;
+ for(const h of holdings){total+=grossILS(h);if(h.asset==="cash"&&!h.name.startsWith("Dividends receivable"))cashBy[h.source]=(cashBy[h.source]||0)+grossILS(h);}
+ const brokers=Object.entries(cashBy).filter(([,v])=>v>0);
+ if(!brokers.length)return "<p class=\"sub\">No free cash found. Add a statement with cash first.</p>";
+ const b=BENCHMARKS[benchmark];
+ const typeOfSector=k=>NON_STOCK.has(k)?k:"Stocks";
+ const groupTypes=dist=>{const o={};for(const[k,v]of Object.entries(dist))o[typeOfSector(k)]=(o[typeOfSector(k)]||0)+v;return o;};
+ const mineTypes=groupTypes(distribution("sector")),benchTypes=groupTypes(b.sector);
+ const mineStocks=mineTypes.Stocks||0,benchStocks=benchTypes.Stocks||0;
+ const scale=(dist,f)=>{const o={};for(const[k,v]of Object.entries(dist))o[k]=v*f/100;return o;};
+ const regionOf=dist=>{const o={};for(const[k,v]of Object.entries(dist)){const r=REGION_OF[k]||"Other";o[r]=(o[r]||0)+v;}return o;};
+ const dims=[
+  {name:"Investment type",w:2,mine:mineTypes,target:benchTypes},
+  {name:"Country",w:1,mine:scale(distribution("country"),mineStocks),target:scale(b.country,benchStocks)},
+  {name:"Region",w:0.6,mine:regionOf(scale(distribution("country"),mineStocks)),target:regionOf(scale(b.country,benchStocks))},
+  {name:"Developed/Emerging",w:0.6,mine:scale(devEmSplit(distribution("country")),mineStocks),target:scale(devEmSplit(b.country),benchStocks)},
+  {name:"Sector",w:1,mine:scale(distribution("sector"),mineStocks),target:scale(b.sector,benchStocks)},
+  {name:"Market cap",w:1,mine:scale(distribution("cap"),mineStocks),target:scale(b.cap,benchStocks)}];
+ // stock-distribution dimension
+ try{const bs=benchmarkStockDist();const mo={},bo={};let grand=0;const tot={};
+  for(const h of holdings){const v=grossILS(h);if(v<=0||h.asset==="cash")continue;const comp=COMPOSITIONS[h.ticker]||nameComp(h);
+   if(comp&&comp.sector&&(comp.sector.Bitcoin||comp.sector.Gold||comp.sector.Cash))continue;grand+=v;
+   if(h.asset==="stock"){const k=(h.ticker||h.name).toUpperCase();tot[k]=(tot[k]||0)+v;continue;}
+   const top=TOP10[(h.ticker||"").toUpperCase()]||(NAME_TOP10.find(([k])=>(h.name||"").toLowerCase().includes(k))||[])[1];
+   if(top)for(const[t,w]of Object.entries(top))tot[t]=(tot[t]||0)+v*w/100;}
+  if(grand)for(const[t,v]of Object.entries(tot))mo[t]=v/grand*mineStocks;
+  for(const[t,v]of Object.entries(bs))bo[t]=v*benchStocks/100;
+  dims.push({name:"Top stocks",w:0.5,mine:mo,target:bo});}catch(e){}
+ const catOf=label=>/gold/i.test(label)?"Gold":/agriculture/i.test(label)?"Agriculture":/makam|cash|t-bill/i.test(label)?"Cash":/bond|tel-gov|reit/i.test(label)?"Bonds":"Stocks";
+ const contents=(b.contents&&b.contents.length?b.contents:[{label:"Vanguard Total World Stock ETF (VT)",weight:100}]).filter(c=>catOf(c.label)!=="Cash");
+ const candidates=contents.map(c=>{
+   const ticker=REF_MATCH[c.label]||(/\(VT\)/.test(c.label)?"VT":null);
+   const comp=(ticker&&COMPOSITIONS[ticker])||nameComp({name:c.label})||null;
+   const vec=dims.map(d=>({}));
+   vec[0][catOf(c.label)]=100;
+   if(catOf(c.label)==="Stocks"&&comp){
+     vec[1]=comp.country||{};vec[2]=regionOf(comp.country||{});vec[3]=devEmSplit(comp.country||{});
+     vec[4]=comp.sector||{};vec[5]=comp.cap||{};
+     if(dims[6]&&ticker&&TOP10[ticker])vec[6]=TOP10[ticker];
+   }
+   return{label:c.label,weight:c.weight,cat:catOf(c.label),vec,amount:0};
+ });
+ const state=dims.map(d=>({...d.mine}));
+ const distance=st=>dims.reduce((sum,d,i)=>{const keys=new Set([...Object.keys(d.target),...Object.keys(st[i])]);
+   let s=0;for(const k of keys){const diff=(st[i][k]||0)-(d.target[k]||0);s+=diff*diff;}return sum+d.w*s;},0);
+ const before=Math.sqrt(distance(state));
+ const gaps=[];
+ dims.forEach((d,i)=>{for(const k of Object.keys(d.target)){const g=d.target[k]-(state[i][k]||0);
+   if(Math.abs(g)>=1)gaps.push({dim:d.name,key:k,gap:g});}});
+ gaps.sort((a,b2)=>Math.abs(b2.gap)-Math.abs(a.gap));
+ const perBroker=[];
+ for(const[broker,cash]of brokers){
+   const alloc={};const steps=100,step=cash/steps;
+   for(let s2=0;s2<steps;s2++){
+     let best=null,bestDist=Infinity;
+     for(const cand of candidates){
+       const trial=state.map((st,i)=>{const o={...st};for(const[k,v]of Object.entries(cand.vec[i]))o[k]=(o[k]||0)+v*step/total;
+         if(i===0)o.Cash=(o.Cash||0)-100*step/total;return o;});
+       const dist=distance(trial);
+       if(dist<bestDist){bestDist=dist;best={cand,trial};}
+     }
+     if(!best)break;
+     for(let i=0;i<state.length;i++)state[i]=best.trial[i];
+     alloc[best.cand.label]=(alloc[best.cand.label]||0)+step;
+   }
+   perBroker.push({broker,cash,alloc});
+ }
+ const after=Math.sqrt(distance(state));
+ let html=`<p class="sub">Analyzed investment type, country, region, developed/emerging, sector, market cap and top-stock distribution vs <b>${esc(shortName())}</b>. Distance to benchmark: <b>${before.toFixed(1)}</b> → <b>${after.toFixed(1)}</b> after investing all free cash. Estimates only — not financial advice.</p>`;
+ if(gaps.length)html+=`<p class="sub"><b>Biggest gaps:</b> `+gaps.slice(0,6).map(g=>`${esc(g.key)} (${esc(g.dim)}) ${g.gap>0?"underweight":"overweight"} ${Math.abs(g.gap).toFixed(1)}%`).join(" · ")+`</p>`;
+ for(const{broker,cash,alloc}of perBroker){
+   html+=`<h3 style="margin:18px 0 8px">${esc(broker)} — free cash ${ils(cash)}</h3><table><thead><tr><th>Buy</th><th>Category</th><th>Benchmark weight</th><th>Suggested amount</th></tr></thead><tbody>`;
+   for(const[label,amt]of Object.entries(alloc).sort((a,b2)=>b2[1]-a[1])){
+     const cand=candidates.find(c=>c.label===label);
+     html+=`<tr><td><b>${esc(label)}</b></td><td>${cand?cand.cat:""}</td><td>${cand?cand.weight+"%":""}</td><td><b>${ils(amt)}</b> (${(amt/cash*100).toFixed(0)}% of cash)</td></tr>`;}
+   html+="</tbody></table>";}
+ return html;
+}
 function toggleRef(open){const p=document.getElementById("refpop"),sh=document.getElementById("refsheet");const show=open===undefined?p.style.display!=="block":open;if(show){p.style.display="block";requestAnimationFrame(()=>requestAnimationFrame(()=>sh.style.transform="translateY(0)"));highlightRef();}else{sh.style.transform="translateY(-105%)";setTimeout(()=>p.style.display="none",460);}}
 if(document.addEventListener)document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleRef(false);});
 
